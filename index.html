@@ -1,0 +1,1630 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Perpustakaan Skill GE Creator — Skill + Jasa Render Video Jadi, Tanpa Kuota</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0906; --bg2:#14100b; --card:#171310; --card2:#201a13;
+  --line:#2c2417; --line2:#42341f;
+  --text:#f7f1e3; --muted:#bcae94; --muted2:#8d7f66;
+  --gold:#d9a93f; --gold2:#f0cd7a; --gold-deep:#9a7422;
+  --green:#22c55e; --lime:#f0cd7a;
+  --amber:#e3b34c; --red:#fb7185; --cyan:#7dd3fc;
+  --radius:22px;
+  --shadow:0 18px 44px rgba(0,0,0,.45);
+  --shadow-gold:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(217,169,63,.25),0 10px 34px rgba(217,169,63,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:#4a3a20 var(--bg)}
+body{margin:0;color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 480px at 88% -120px,rgba(217,169,63,.16),transparent 62%),
+    radial-gradient(760px 460px at -10% 240px,rgba(154,116,34,.10),transparent 60%),
+    radial-gradient(1000px 700px at 50% 115%,rgba(217,169,63,.06),transparent 65%),
+    var(--bg)}
+::selection{background:rgba(217,169,63,.85);color:#221603}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{min-height:42px;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* entrance */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-grid>div{animation:heroIn .7s cubic-bezier(.22,.8,.3,1) both}
+.hero-grid>div:nth-child(2){animation-delay:.12s}
+.grid.enter .card{animation:rise .55s cubic-bezier(.22,.8,.3,1) both}
+.grid.enter .card:nth-child(2){animation-delay:.05s}.grid.enter .card:nth-child(3){animation-delay:.1s}
+.grid.enter .card:nth-child(4){animation-delay:.15s}.grid.enter .card:nth-child(5){animation-delay:.2s}
+.grid.enter .card:nth-child(6){animation-delay:.25s}.grid.enter .card:nth-child(7){animation-delay:.3s}
+.grid.enter .card:nth-child(8){animation-delay:.35s}.grid.enter .card:nth-child(9){animation-delay:.4s}
+.reveal.in{animation:rise .65s cubic-bezier(.22,.8,.3,1) both}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(11,9,6,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(217,169,63,.18)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:11px 0}
+.logo{display:flex;align-items:center;gap:11px;min-width:0}
+.logo-badge{background:linear-gradient(140deg,var(--gold2),var(--gold) 55%,var(--gold-deep));color:#221603;font-weight:800;border-radius:11px;padding:8px 11px;font-size:15px;letter-spacing:.02em;box-shadow:0 6px 18px rgba(217,169,63,.35)}
+.logo-name{font-weight:800;font-size:16px;line-height:1.15;white-space:nowrap;letter-spacing:-.01em}
+.logo-sub{color:var(--muted);font-size:12px}
+.topnav{display:flex;gap:2px;margin-left:auto;align-items:center}
+.topnav a{padding:10px 12px;border-radius:10px;color:var(--muted);font-weight:600;font-size:14px;min-height:42px;display:inline-flex;align-items:center;transition:color .2s,background .2s}
+.topnav a:hover{color:var(--gold2);background:rgba(217,169,63,.08)}
+.saved-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:rgba(32,26,19,.7);color:var(--text);border-radius:12px;padding:8px 13px;font-weight:700;font-size:14px;transition:border-color .2s}
+.saved-pill:hover{border-color:var(--gold)}
+.saved-pill b{background:rgba(217,169,63,.16);border-radius:8px;padding:1px 8px;color:var(--gold2)}
+.cta-wa{background:linear-gradient(140deg,#2ee06f,#16a34a);color:#04160a;border:none;border-radius:12px;padding:10px 16px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;min-height:42px;box-shadow:0 8px 22px rgba(34,197,94,.28)}
+@media(max-width:820px){.topnav a{display:none}.logo-sub{display:none}}
+@media(max-width:640px){.topnav a.cta-wa{display:none}.logo-name{font-size:15px}.saved-pill{padding:8px 10px}.topbar-in{gap:10px}}
+
+/* hero */
+.hero{padding:62px 0 38px}
+.hero-grid{display:grid;grid-template-columns:1.45fr .95fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:40px 0 30px}}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(217,169,63,.45);background:rgba(217,169,63,.08);border-radius:999px;padding:7px 15px;font-size:13px;color:var(--gold2);font-weight:700;letter-spacing:.01em}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;box-shadow:0 0 0 0 rgba(217,169,63,.55);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,169,63,.5)}70%{box-shadow:0 0 0 8px rgba(217,169,63,0)}100%{box-shadow:0 0 0 0 rgba(217,169,63,0)}}
+h1{font-size:clamp(40px,6.2vw,68px);line-height:1.04;margin:22px 0 16px;font-weight:800;letter-spacing:-.025em}
+h1 .hl{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;letter-spacing:-.01em;background:linear-gradient(100deg,#f6dd9a,var(--gold) 55%,#b98a2e);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.lead{color:var(--muted);font-size:17px;line-height:1.7;margin:0 0 26px;max-width:640px}
+.lead b{color:var(--text)}
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
+.search-box{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;background:rgba(23,19,16,.85);border:1px solid var(--line2);border-radius:16px;padding:0 17px;transition:border-color .2s,box-shadow .2s}
+.search-box:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,169,63,.18)}
+.search-box input{flex:1;background:none;border:none;color:var(--text);padding:14px 0;outline:none;font-size:15px;min-height:50px;min-width:0}
+.search-box input::placeholder{color:var(--muted2)}
+.count-chip{display:inline-flex;align-items:center;background:rgba(217,169,63,.09);border:1px solid rgba(217,169,63,.45);border-radius:16px;padding:0 18px;font-weight:800;font-size:15px;min-height:50px;color:var(--gold2)}
+.count-chip span{margin-right:6px;font-size:18px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+@media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border-top:1px solid rgba(217,169,63,.35);padding:15px 2px 2px}
+.stat b{display:block;font-size:29px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat b em{font-style:normal;color:var(--gold2)}
+.stat span{color:var(--muted);font-size:13px;line-height:1.45;display:block;margin-top:4px}
+.hero-visual{background:linear-gradient(165deg,#1e1810,#120e09);border:1px solid rgba(217,169,63,.30);border-radius:28px;padding:22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero-visual::after{content:"";position:absolute;inset:auto -70px -110px auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(217,169,63,.30),transparent 65%);pointer-events:none}
+.hv-title{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:20px;margin-bottom:4px;color:var(--gold2)}
+.hv-sub{color:var(--muted);font-size:13px;margin-bottom:17px;line-height:1.55}
+.hv-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;position:relative;z-index:1}
+.hv-tile{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;display:block;border:1px solid rgba(255,255,255,.10);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.hv-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.8,.3,1)}
+.hv-tile:hover img{transform:scale(1.07)}
+.hv-tile .hv-label{position:absolute;left:0;right:0;bottom:0;padding:26px 11px 10px;background:linear-gradient(180deg,transparent,rgba(5,3,1,.88));font-weight:800;font-size:13px;line-height:1.3;color:#fff}
+.hv-tile .hv-label small{display:block;font-weight:700;opacity:.85;font-size:11px;color:var(--gold2);letter-spacing:.06em}
+.hv-note{margin-top:17px;background:rgba(217,169,63,.10);border:1px solid rgba(217,169,63,.40);color:#f3e5c3;border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.6;position:relative;z-index:1}
+.hv-note b{color:var(--gold2)}
+
+/* featured showcase */
+.featured{background:linear-gradient(155deg,rgba(217,169,63,.13),var(--card) 52%);border:1px solid rgba(217,169,63,.42);border-radius:28px;padding:30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;align-items:center;box-shadow:var(--shadow-gold)}
+.featured>*{min-width:0}
+@media(max-width:900px){.featured{grid-template-columns:minmax(0,1fr);padding:22px}}
+.featured-video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:20px;border:1px solid rgba(217,169,63,.5);display:block;box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.featured-cap{color:var(--muted);font-size:13px;text-align:center;margin-top:12px;line-height:1.6}
+.featured h2{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(27px,3.6vw,37px);margin:14px 0 11px;line-height:1.15;letter-spacing:-.01em}
+.featured p{color:var(--muted);line-height:1.7;font-size:15.5px;margin:0 0 15px}
+.featured ul{margin:0 0 22px;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;color:#e3d7bd;font-size:14.5px;line-height:1.6}
+.featured li{position:relative;padding-left:25px;min-width:0}
+.featured li::before{content:"¹3";color:#221603;background:linear-gradient(140deg,var(--gold2),var(--gold));font-weight:800;font-size:11px;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:absolute;left:0;top:3px}
+.featured li b{color:var(--text)}
+.showcase-duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.showcase-duo{grid-template-columns:1fr}}
+.featured.duo{grid-template-columns:minmax(0,1fr);align-items:start;gap:20px;padding:26px}
+.featured.duo .featured-video{width:auto;height:430px;max-width:100%;aspect-ratio:9/16;margin:0 auto}
+@media(max-width:640px){.featured.duo .featured-video{height:min(430px,118vw)}}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.badge{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:5px 12px;border:1px solid}
+.badge.new{color:#221603;border-color:transparent;background:linear-gradient(140deg,var(--gold2),var(--gold))}
+.badge.video{color:#f3e5c3;border-color:rgba(217,169,63,.5);background:rgba(217,169,63,.12)}
+.badge.pro{color:var(--gold2);border-color:rgba(217,169,63,.55);background:rgba(217,169,63,.10)}
+.badge.free{color:#6ee7b7;border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.10)}
+.badge.combo{color:var(--gold2);border-color:rgba(217,169,63,.55);background:rgba(217,169,63,.10)}
+
+/* comparison strip */
+.compare{padding:10px 0 6px}
+.compare-box{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow)}
+.compare-box h2{margin:0 0 8px;font-size:23px;letter-spacing:-.01em}
+.compare-box p{color:var(--muted);margin:0 0 20px;line-height:1.7;font-size:15px}
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+@media(max-width:680px){.vs-grid{grid-template-columns:1fr}}
+.vs{border-radius:18px;padding:20px;border:1px solid var(--line)}
+.vs.them{background:rgba(11,9,6,.55)}
+.vs.us{background:linear-gradient(160deg,rgba(217,169,63,.14),rgba(217,169,63,.04));border-color:rgba(217,169,63,.5)}
+.vs h3{margin:0 0 13px;font-size:15px}
+.vs.us h3{color:var(--gold2)}
+.vs ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted);font-size:14.5px;line-height:1.55}
+.vs li{display:flex;gap:10px}
+.vs li::before{content:"—";color:var(--muted2);flex:none}
+.vs.us li{color:#ecdfc2}
+.vs.us li::before{content:"✓";color:var(--gold);font-weight:800}
+
+/* filters */
+.filters{position:sticky;top:65px;z-index:30;background:rgba(11,9,6,.90);backdrop-filter:blur(14px);padding:17px 0 13px;margin-top:30px;border-bottom:1px solid rgba(217,169,63,.16)}
+@media(max-width:820px){.filters{top:63px}}
+@media(max-width:640px){.filters{position:static}}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line2);background:rgba(32,26,19,.65);color:var(--muted);border-radius:999px;padding:9px 17px;font-weight:700;font-size:14px;min-height:42px;transition:all .2s}
+.chip:hover{color:var(--gold2);border-color:rgba(217,169,63,.6)}
+.chip.on{background:linear-gradient(140deg,var(--gold2),var(--gold));border-color:transparent;color:#221603;box-shadow:0 8px 20px rgba(217,169,63,.30)}
+.cat-row{margin-top:10px}
+.cat-row .chip{padding:7px 14px;font-size:13px;min-height:38px}
+.cat-row .chip.on{background:rgba(217,169,63,.14);border-color:var(--gold);color:var(--gold2);box-shadow:none}
+.result-line{color:var(--muted);font-size:14px;margin:20px 0 4px}
+.result-line b{color:var(--gold2)}
+
+/* sections + cards */
+section.block{padding:34px 0 12px;scroll-margin-top:150px}
+.filters{scroll-margin-top:70px}
+.sec-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:clamp(26px,3.6vw,36px);margin:0;font-weight:800;letter-spacing:-.02em;position:relative;padding-bottom:12px}
+.sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:58px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold-deep))}
+.sec-head p{color:var(--muted);margin:12px 0 0;line-height:1.7;max-width:820px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(170deg,var(--card2),var(--card) 60%);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 32px rgba(0,0,0,.38);transition:transform .3s cubic-bezier(.22,.8,.3,1),border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);border-color:rgba(217,169,63,.55);box-shadow:var(--shadow-gold)}
+.tile{height:330px;position:relative;overflow:hidden;background:#000}
+@media(max-width:620px){.tile{height:360px}}
+.tile svg{position:absolute;inset:0;width:100%;height:100%}
+.tile:not(.tile-has-video)::after{content:attr(data-num);position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:96px;line-height:1;color:rgba(255,255,255,.16);pointer-events:none}
+.tile-has-video{background:#0a0703}
+.tile-has-video::before{content:"";position:absolute;inset:-24px;background-image:var(--poster);background-size:cover;background-position:center;filter:blur(26px) brightness(.5) saturate(1.15);pointer-events:none}
+.tile-video{position:relative;z-index:1;height:100%;width:auto;max-width:100%;aspect-ratio:9/16;object-fit:cover;display:block;margin:0 auto;background:#000;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.tile-has-video.wide{height:auto;aspect-ratio:16/9}
+.tile-has-video.wide::before{display:none}
+.tile-has-video.wide .tile-video{width:100%;height:100%;aspect-ratio:16/9;box-shadow:none}
+.tile-num{position:absolute;left:14px;top:13px;z-index:2;font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:600;letter-spacing:.08em;color:var(--gold2);background:rgba(8,5,2,.62);border:1px solid rgba(217,169,63,.4);border-radius:8px;padding:3px 9px;backdrop-filter:blur(4px)}
+.tile-cat{position:absolute;left:14px;bottom:13px;z-index:2;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#f3e5c3;background:rgba(8,5,2,.62);border:1px solid rgba(217,169,63,.35);border-radius:999px;padding:5px 11px;backdrop-filter:blur(4px)}
+.card-body{padding:19px 20px 20px;display:flex;flex-direction:column;flex:1}
+.card h3{margin:0 0 11px;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.65;margin:0 0 14px;flex:1}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.meta span{background:rgba(11,9,6,.55);border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:600;border-radius:9px;padding:5px 10px}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-detail{flex:1;background:linear-gradient(140deg,var(--gold2),var(--gold) 60%,#c29434);color:#221603;border:none;border-radius:13px;font-weight:800;font-size:14.5px;padding:12px 14px;box-shadow:0 10px 24px rgba(217,169,63,.26);transition:transform .2s,box-shadow .2s,filter .2s}
+.btn-detail:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 14px 30px rgba(217,169,63,.34)}
+.btn-icon{width:47px;flex:none;background:rgba(11,9,6,.55);border:1px solid var(--line2);border-radius:13px;color:var(--muted);font-size:18px;display:inline-flex;align-items:center;justify-content:center;transition:all .2s}
+.btn-icon:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-icon.starred{color:#221603;background:linear-gradient(140deg,var(--gold2),var(--gold));border-color:transparent}
+.btn-create{flex:1 1 100%;background:rgba(217,169,63,.07);border:1px solid rgba(217,169,63,.55);color:var(--gold2);border-radius:13px;font-weight:800;font-size:14.5px;padding:12px 14px;transition:background .2s,transform .2s}
+.btn-create:hover{background:rgba(217,169,63,.17);transform:translateY(-1px)}
+.btn-create-featured{background:linear-gradient(140deg,var(--gold2),var(--gold) 60%,#c29434);color:#221603;border:none;border-radius:13px;font-weight:800;padding:13px 20px;font-size:15px;box-shadow:0 10px 24px rgba(217,169,63,.30);transition:filter .2s,transform .2s}
+.btn-create-featured:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.empty{display:none;text-align:center;color:var(--muted);padding:58px 20px;border:1px dashed rgba(217,169,63,.45);border-radius:var(--radius);margin-top:22px;line-height:1.65}
+.empty b{color:var(--text);display:block;font-size:17px;margin-bottom:6px}
+
+/* builder */
+.builder{background:linear-gradient(165deg,#1e1810,#120e09);border:1px solid rgba(217,169,63,.30);border-radius:28px;padding:28px;margin-top:22px;box-shadow:var(--shadow)}
+.builder-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:860px){.builder-grid{grid-template-columns:1fr}}
+.field{margin-bottom:17px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:9px}
+.field label span{color:var(--muted);font-weight:500}
+.field select,.field input[type=text]{width:100%;background:rgba(11,9,6,.65);border:1px solid var(--line2);color:var(--text);border-radius:13px;padding:12px 14px;min-height:49px;outline:none;font-size:15px;transition:border-color .2s,box-shadow .2s}
+.field select:focus,.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,169,63,.16)}
+.pick-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:560px){.pick-row{grid-template-columns:1fr}}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line2);background:rgba(11,9,6,.55);color:var(--muted);border-radius:999px;padding:9px 17px;font-weight:700;font-size:14px;transition:all .2s}
+.pill:hover{color:var(--gold2);border-color:rgba(217,169,63,.6)}
+.pill.on{background:linear-gradient(140deg,var(--gold2),var(--gold));color:#221603;border-color:transparent}
+.combo-preview{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 17px;align-items:center}
+.combo-preview span{background:rgba(217,169,63,.13);border:1px solid rgba(217,169,63,.48);color:var(--gold2);font-weight:700;font-size:13px;border-radius:999px;padding:6px 13px}
+.combo-preview .plus{background:none;border:none;color:var(--muted);padding:6px 0}
+.prompt-out{width:100%;min-height:230px;background:#0d0a06;border:1px solid var(--line);border-radius:16px;color:#e9dcbc;padding:17px;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.68;resize:vertical;outline:none}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.btn-copy{background:linear-gradient(140deg,var(--gold2),var(--gold) 60%,#c29434);color:#221603;border:none;border-radius:13px;font-weight:800;padding:13px 20px;font-size:15px;box-shadow:0 10px 24px rgba(217,169,63,.26);transition:filter .2s,transform .2s}
+.btn-copy:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-ghost{background:rgba(11,9,6,.5);color:var(--text);border:1px solid var(--line2);border-radius:13px;font-weight:700;padding:13px 18px;font-size:15px;transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.math-note{color:var(--muted);font-size:14px;line-height:1.7;margin-top:15px}
+.math-note b{color:var(--gold2)}
+
+/* packages */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+@media(max-width:860px){.packs{grid-template-columns:1fr}}
+.pack{background:linear-gradient(170deg,var(--card2),var(--card) 60%);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;box-shadow:0 12px 32px rgba(0,0,0,.38);transition:transform .3s,border-color .3s}
+.pack:hover{transform:translateY(-4px);border-color:rgba(217,169,63,.5)}
+.pack.hot{border-color:rgba(217,169,63,.65);background:linear-gradient(165deg,rgba(217,169,63,.17),var(--card) 58%);box-shadow:var(--shadow-gold)}
+.pack-tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:6px 13px;margin-bottom:15px}
+.pack.hot .pack-tag{background:linear-gradient(140deg,var(--gold2),var(--gold));border-color:transparent;color:#221603}
+.pack h3{margin:0 0 7px;font-size:21px;line-height:1.3;letter-spacing:-.01em}
+.pack .for{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 17px}
+.pack ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:11px;color:#e0d3b4;font-size:14.5px;line-height:1.6;flex:1}
+.pack li{display:flex;gap:10px}
+.pack li::before{content:"¹3";color:var(--gold);font-weight:800;flex:none}
+.pack li b{color:var(--text)}
+.pack .pack-cta{text-align:center;border-radius:14px;padding:15px 16px;font-weight:800;font-size:15px;min-height:52px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line2);color:var(--text);background:rgba(11,9,6,.5);transition:border-color .2s,color .2s}
+.pack .pack-cta:hover{border-color:var(--gold);color:var(--gold2)}
+.pack.hot .pack-cta{background:linear-gradient(140deg,#2ee06f,#16a34a);border-color:transparent;color:#04160a;box-shadow:0 12px 28px rgba(34,197,94,.30)}
+.pack.hot .pack-cta:hover{color:#04160a;filter:brightness(1.06)}
+.pack-note{color:var(--muted);font-size:14px;line-height:1.75;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 19px}
+.pack-note b{color:var(--gold2)}
+
+/* steps + pro */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:linear-gradient(170deg,var(--card2),var(--card) 60%);border:1px solid var(--line);border-radius:24px;padding:25px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.step-num{width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,169,63,.6);background:rgba(217,169,63,.10);color:var(--gold2);font-family:"Playfair Display",serif;font-style:italic;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px}
+.step h3{margin:0 0 9px;font-size:17.5px}
+.step p{color:var(--muted);line-height:1.7;font-size:14.5px;margin:0}
+.pro-box{margin:38px 0 10px;background:linear-gradient(145deg,rgba(217,169,63,.17),rgba(154,116,34,.06) 60%,var(--card));border:1px solid rgba(217,169,63,.5);border-radius:28px;padding:32px;display:grid;grid-template-columns:1.4fr .8fr;gap:26px;align-items:center;box-shadow:var(--shadow-gold)}
+@media(max-width:820px){.pro-box{grid-template-columns:1fr;padding:24px}}
+.pro-box h2{font-family:"Playfair Display",serif;font-weight:600;margin:0 0 11px;font-size:29px;line-height:1.2}
+.pro-box p{color:#e0d3b4;line-height:1.72;margin:0;font-size:15.5px}
+.pro-actions{display:flex;flex-direction:column;gap:11px}
+.pro-actions a{text-align:center;border-radius:15px;padding:16px 18px;font-weight:800;font-size:15.5px;min-height:52px;display:flex;align-items:center;justify-content:center;transition:filter .2s,border-color .2s}
+.pro-actions .wa{background:linear-gradient(140deg,#2ee06f,#16a34a);color:#04160a;box-shadow:0 12px 28px rgba(34,197,94,.30)}
+.pro-actions .wa:hover{filter:brightness(1.06)}
+.pro-actions .ghost{border:1px solid var(--line2);color:var(--text);background:rgba(11,9,6,.5)}
+.pro-actions .ghost:hover{border-color:var(--gold);color:var(--gold2)}
+footer{border-top:1px solid rgba(217,169,63,.18);margin-top:50px;padding:30px 0 42px;color:var(--muted2);font-size:13.5px;line-height:1.75}
+footer b{color:var(--gold2)}
+.developer-credit{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.01em;margin:18px 0 0}
+.developer-credit::before{content:"";display:inline-block;width:22px;height:1px;background:var(--gold);vertical-align:middle;margin-right:10px;opacity:.75}
+footer .developer-credit{margin-top:14px;color:var(--gold2)}
+
+/* modal */
+.overlay{display:none;position:fixed;inset:0;background:rgba(5,3,1,.82);backdrop-filter:blur(6px);z-index:60;padding:18px;overflow:auto}
+.overlay.open{display:block}
+.modal{max-width:660px;margin:4vh auto;background:linear-gradient(170deg,var(--card2),var(--card) 55%);border:1px solid rgba(217,169,63,.4);border-radius:26px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.65);animation:rise .35s cubic-bezier(.22,.8,.3,1) both}
+.modal .tile{height:170px}
+.modal-body{padding:24px}
+.modal h3{font-family:"Playfair Display",serif;font-weight:600;margin:0 0 11px;font-size:26px;line-height:1.2;padding-right:48px}
+.modal p{color:var(--muted);line-height:1.7;font-size:15px}
+.modal .fit{background:rgba(11,9,6,.55);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.65}
+.modal .fit b{color:var(--gold2)}
+.modal .prompt-out{min-height:170px;margin-top:17px}
+.modal-video-wrap{background:#000;display:flex;justify-content:center}
+.modal-video-wrap[hidden]{display:none}
+.modal-video-wrap video{width:min(340px,100%);aspect-ratio:9/16;max-height:62vh;object-fit:contain;background:#000;display:block}
+.modal-video-wrap.wide video{width:100%;aspect-ratio:16/9;max-height:56vh}
+.modal-close{position:absolute}
+.close-x{float:right;background:rgba(11,9,6,.55);border:1px solid var(--line2);color:var(--text);width:43px;border-radius:13px;font-size:17px;transition:all .2s}
+.close-x:hover{border-color:var(--gold);color:var(--gold2)}
+
+/* buat dari judul */
+.creator-overlay{display:none;position:fixed;inset:0;background:rgba(5,3,1,.88);backdrop-filter:blur(6px);z-index:70;padding:14px;overflow:auto}
+.creator-overlay.open{display:block}
+.creator{max-width:900px;margin:2vh auto;background:linear-gradient(170deg,var(--card2),var(--card) 40%);border:1px solid rgba(217,169,63,.5);border-radius:26px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.65);animation:rise .35s cubic-bezier(.22,.8,.3,1) both}
+.creator-head{padding:22px 24px 0;display:flex;gap:14px;align-items:flex-start}
+.creator-head h3{font-family:"Playfair Display",serif;font-weight:600;margin:0 0 7px;font-size:27px;line-height:1.2}
+.creator-head p{color:var(--muted);margin:0;line-height:1.65;font-size:14.5px}
+.creator-body{padding:19px 24px 24px}
+.creator-steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:19px}
+.creator-steps span{background:rgba(11,9,6,.55);border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.creator-steps b{color:var(--gold2)}
+.cr-field{margin-bottom:17px}
+.cr-field>label{display:block;font-weight:800;font-size:14.5px;margin-bottom:9px}
+.cr-field>label span{color:var(--muted);font-weight:500}
+.cr-title{width:100%;background:rgba(11,9,6,.65);border:1px solid var(--line2);color:var(--text);border-radius:14px;padding:15px 17px;min-height:54px;outline:none;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.cr-title:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,169,63,.18)}
+.cr-examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cr-examples button{background:none;border:1px dashed var(--line2);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;min-height:38px;transition:all .2s}
+.cr-examples button:hover{color:var(--gold2);border-color:rgba(217,169,63,.65)}
+.cr-grid2{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+@media(max-width:640px){.cr-grid2{grid-template-columns:1fr}}
+.cr-pills{display:flex;gap:8px;flex-wrap:wrap}
+.cr-pill{border:1px solid var(--line2);background:rgba(11,9,6,.55);color:var(--muted);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;transition:all .2s}
+.cr-pill:hover{color:var(--gold2);border-color:rgba(217,169,63,.6)}
+.cr-pill.on{background:linear-gradient(140deg,var(--gold2),var(--gold));border-color:transparent;color:#221603}
+.btn-generate{width:100%;background:linear-gradient(140deg,var(--gold2),var(--gold) 60%,#c29434);color:#221603;border:none;border-radius:15px;font-weight:800;font-size:16.5px;padding:16px 18px;min-height:56px;box-shadow:0 14px 32px rgba(217,169,63,.32);transition:filter .2s,transform .2s}
+.btn-generate:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.cr-note{background:rgba(217,169,63,.09);border:1px solid rgba(217,169,63,.42);color:#f0e2c0;border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.7;margin-top:15px}
+.cr-note b{color:var(--gold2)}
+.cr-result{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.cr-result[hidden]{display:none}
+.cr-result h4{margin:24px 0 11px;font-size:18.5px;letter-spacing:-.01em}
+.cr-result h4:first-child{margin-top:0}
+.cr-idea{background:rgba(11,9,6,.55);border:1px solid var(--line);border-radius:15px;padding:17px 19px;color:#ecdfc2;line-height:1.72;font-size:15px}
+.cr-idea b{color:var(--gold2)}
+.cr-alt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.cr-alt{grid-template-columns:1fr}}
+.cr-alt button{text-align:left;background:rgba(11,9,6,.55);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:13px 15px;font-weight:600;font-size:14px;line-height:1.5;transition:border-color .2s,color .2s}
+.cr-alt button:hover{border-color:rgba(217,169,63,.65);color:var(--gold2)}
+.cr-alt small{display:block;color:var(--muted2);font-weight:600;margin-top:4px;font-size:12px}
+.cr-scenes{display:grid;gap:12px}
+.cr-scene{background:rgba(11,9,6,.55);border:1px solid var(--line);border-radius:15px;padding:16px 18px}
+.cr-scene-head{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:9px}
+.cr-scene-num{background:linear-gradient(140deg,var(--gold2),var(--gold));color:#221603;font-weight:800;border-radius:8px;padding:3px 11px;font-size:13px}
+.cr-scene-place{font-weight:800;font-size:15px}
+.cr-scene-cam{color:var(--gold2);font-size:12.5px;font-weight:700;border:1px solid rgba(217,169,63,.45);border-radius:999px;padding:3px 11px}
+.cr-scene p{color:var(--muted);margin:0 0 9px;line-height:1.68;font-size:14.5px}
+.cr-line{background:rgba(217,169,63,.08);border:1px solid rgba(217,169,63,.35);border-radius:12px;padding:11px 14px;color:#f3e9cf;font-size:14.5px;line-height:1.62}
+.cr-line b{color:var(--gold2)}
+.cr-prompt{background:#0d0a06;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:#d8c69a;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.68;white-space:pre-wrap;word-break:break-word;margin-top:10px}
+
+/* preview storyboard */
+.preview-wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:19px;align-items:start}
+@media(max-width:700px){.preview-wrap{grid-template-columns:minmax(0,1fr)}}
+.preview-wrap.wide{grid-template-columns:minmax(0,1fr)}
+.preview-stage{position:relative;width:100%;max-width:320px;margin:0 auto;aspect-ratio:9/16;max-height:540px;background:#000;border-radius:20px;overflow:hidden;border:1px solid rgba(217,169,63,.5);box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.preview-stage.wide{max-width:640px;aspect-ratio:16/9;max-height:none}
+.preview-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .6s ease}
+.preview-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px;font-weight:800;font-size:24px;line-height:1.3;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.preview-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 28%,transparent 52%,rgba(0,0,0,.94) 80%);pointer-events:none}
+.preview-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;z-index:2}
+.preview-top span{background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800}
+.preview-top .pv-style{color:var(--gold2)}
+.preview-place{position:absolute;left:12px;right:12px;top:50px;z-index:2;color:#fff;font-weight:800;font-size:14px;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.8);background:rgba(0,0,0,.45);border-radius:10px;padding:7px 11px}
+.preview-sub{position:absolute;left:12px;right:12px;bottom:34px;z-index:2;text-align:center}
+.preview-stage.wide .preview-sub{bottom:30px}
+.preview-sub .pv-name{display:inline-block;background:linear-gradient(140deg,var(--gold2),var(--gold));color:#221603;font-weight:800;font-size:12.5px;border-radius:7px;padding:2px 10px;margin-bottom:6px}
+.preview-sub .pv-line{display:block;color:#fff;font-weight:700;font-size:16.5px;line-height:1.45;text-shadow:0 2px 10px rgba(0,0,0,.9);background:rgba(0,0,0,.82);border-radius:10px;padding:9px 12px}
+.preview-stage.wide .preview-sub .pv-line{font-size:15px}
+.preview-progress{position:absolute;left:12px;right:12px;bottom:14px;display:flex;gap:5px;z-index:3}
+.preview-progress i{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.32);overflow:hidden;position:relative}
+.preview-progress i b{position:absolute;inset:0;width:0;background:var(--gold);border-radius:99px}
+.preview-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px;justify-content:center}
+.btn-play{background:linear-gradient(140deg,var(--gold2),var(--gold));color:#221603;border:none;border-radius:14px;font-weight:800;font-size:15.5px;padding:14px 23px;min-height:52px;box-shadow:0 12px 28px rgba(217,169,63,.32);transition:filter .2s}
+.btn-play:hover{filter:brightness(1.07)}
+.storyboard{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.storyboard{grid-template-columns:repeat(2,1fr)}}
+.storyboard.wide{grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.storyboard.wide{grid-template-columns:repeat(2,1fr)}}
+.sb-card{text-align:left;background:rgba(11,9,6,.55);border:2px solid var(--line);border-radius:15px;overflow:hidden;padding:0;color:var(--text);min-height:0;transition:border-color .2s,transform .2s}
+.sb-card:hover{transform:translateY(-2px)}
+.sb-card.on{border-color:var(--gold);box-shadow:0 10px 26px rgba(217,169,63,.22)}
+.sb-thumb{position:relative;height:118px;background:#000;overflow:hidden}
+.sb-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sb-thumb .sb-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:800;font-size:14px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.sb-num{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.62);color:var(--gold2);font-weight:800;font-size:12px;border-radius:7px;padding:2px 8px;z-index:2}
+.sb-sub{position:absolute;left:7px;right:7px;bottom:7px;background:rgba(0,0,0,.62);color:#fff;font-size:11.5px;font-weight:700;line-height:1.4;border-radius:8px;padding:6px 8px;z-index:2}
+.sb-body{padding:11px 13px 13px}
+.sb-body b{display:block;font-size:13.5px;line-height:1.4;margin-bottom:4px}
+.sb-body span{color:var(--muted);font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cr-final{position:sticky;bottom:0;background:linear-gradient(180deg,rgba(23,19,16,.88),var(--card) 32%);padding:17px 0 calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));margin-top:24px;border-top:1px solid var(--line)}
+.cr-final-row{display:grid;grid-template-columns:1.25fr 1fr;gap:11px}
+@media(max-width:640px){.cr-final-row{grid-template-columns:1fr}}
+.btn-final-wa{background:linear-gradient(140deg,#2ee06f,#16a34a);color:#04160a;border:none;border-radius:15px;font-weight:800;font-size:16px;padding:16px;min-height:56px;text-align:center;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 32px rgba(34,197,94,.32);transition:filter .2s}
+.btn-final-wa:hover{filter:brightness(1.06)}
+.btn-final-copy{background:rgba(11,9,6,.55);color:var(--text);border:1px solid var(--line2);border-radius:15px;font-weight:800;font-size:15px;padding:16px;min-height:56px;transition:border-color .2s,color .2s}
+.btn-final-copy:hover{border-color:var(--gold);color:var(--gold2)}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(80px);background:linear-gradient(140deg,var(--gold2),var(--gold));color:#221603;font-weight:800;border-radius:999px;padding:14px 25px;z-index:80;transition:transform .25s;font-size:15px;box-shadow:0 14px 36px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#atas">
+      <span class="logo-badge">GE/</span>
+      <span><span class="logo-name">perpustakaan-skill</span><br><span class="logo-sub">GE Creator · Zafhran Mirza Digital</span></span>
+    </a>
+    <nav class="topnav">
+      <a href="#skill">53 Gaya</a>
+      <a href="#gabungan">Gaya Gabungan</a>
+      <a href="#paket">Paket &amp; Render</a>
+      <a href="#racik">Racik Sendiri</a>
+      <a href="#cara">Cara Pakai</a>
+      <button class="saved-pill" id="savedBtn" type="button" aria-label="Lihat gaya tersimpan">🔖 Tersimpan <b id="savedCount">0</b></button>
+      <a class="cta-wa" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20pesan%20Skill%20%2B%20jasa%20render%20video%20jadi%20dari%20Perpustakaan%20Skill%20GE%20Creator." target="_blank" rel="noopener">Skill + Render</a>
+    </nav>
+  </div>
+</header>
+
+<main id="atas">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><i></i> Skill + jasa render video jadi — tanpa kuota video</span>
+        <h1>53 gaya video,<br><span class="hl">ribuan gaya gabungan.</span></h1>
+        <p class="lead">Di sini kamu <b>tidak cuma dikasih prompt lalu disuruh render sendiri</b>. Kamu dapat <b>file skill-nya plus video jadinya</b> — MP4 siap upload sesuai topikmu, digambar dan digerakkan program sehingga <b>tidak memakan kuota video AI</b>. Mau render sendiri pakai skill-nya juga bisa.</p>
+        <div class="search-row">
+          <label class="search-box">
+            <span aria-hidden="true">🔍</span>
+            <input id="search" type="text" placeholder="Cari gaya: peta, stickman, wayang, neon…" autocomplete="off">
+          </label>
+          <span class="count-chip"><span>53</span> gaya dasar</span>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b><em>53</em></b><span>gaya dasar siap pakai</span></div>
+          <div class="stat"><b>1.378</b><span>kombinasi gabungan 2 gaya</span></div>
+          <div class="stat"><b>23.426</b><span>kombinasi gabungan 3 gaya</span></div>
+          <div class="stat"><b><em>0</em></b><span>kuota video AI terpakai</span></div>
+        </div>
+        <p class="developer-credit">Developer: Galuh Erlangga, ST</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-title">Contoh rasa gayanya</div>
+        <div class="hv-sub">Dari peta satelit sampai wayang kulit — semua dirender program.</div>
+        <div class="hv-tiles">
+          <div class="hv-tile"><img src="assets/contoh-53-animasi-cerita-sinematik-16x9-poster.jpg" alt="" loading="lazy"><span class="hv-label"><small>53 · BARU</small>Sinematik 16:9</span></div>
+          <div class="hv-tile"><img src="assets/contoh-52-animasi-cerita-dialog-2d-poster.jpg" alt="" loading="lazy"><span class="hv-label"><small>52 · BARU</small>Cerita Dialog 2D</span></div>
+          <div class="hv-tile"><img src="assets/contoh-blok-3d-dialog-poster.jpg" alt="" loading="lazy"><span class="hv-label"><small>51</small>Karakter Blok 3D</span></div>
+          <div class="hv-tile"><img src="assets/contoh-07-peta-satelit-poster.jpg" alt="" loading="lazy"><span class="hv-label"><small>07</small>Peta Satelit</span></div>
+          <div class="hv-tile"><img src="assets/contoh-30-wayang-kulit-batik-poster.jpg" alt="" loading="lazy"><span class="hv-label"><small>30</small>Wayang Kulit</span></div>
+          <div class="hv-tile"><img src="assets/contoh-27-anime-2d-sederhana-poster.jpg" alt="" loading="lazy"><span class="hv-label"><small>27</small>Anime 2D</span></div>
+        </div>
+        <div class="hv-note"><b>10 gaya ada versi gratisnya.</b> Skill Pro dapat workflow lengkapnya — dan bisa sekalian dipesankan <b>video jadinya</b>, kami yang renderkan sampai MP4.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON -->
+  <div class="wrap compare">
+    <div class="compare-box">
+      <h2>Kenapa perpustakaan ini lebih lengkap?</h2>
+      <p>Tools skill lain umumnya berisi sekitar 24–25 skill dan hanya memberi file petunjuk — pembeli tetap render dan upload sendiri. GE Creator mulai dari 53 gaya dasar, ditambah gaya gabungan, dan skill-nya dijual sepaket dengan jasa render — pembeli terima file skill <b style="color:var(--text)">dan video jadi</b> sesuai topiknya.</p>
+      <div class="vs-grid">
+        <div class="vs them">
+          <h3>Tools skill pada umumnya</h3>
+          <ul>
+            <li>Sekitar 24–25 skill di katalog</li>
+            <li>6 skill ada versi gratisnya</li>
+            <li>Isinya file petunjuk saja</li>
+            <li>Render, upload, dan komentar urus sendiri</li>
+          </ul>
+        </div>
+        <div class="vs us">
+          <h3>Perpustakaan Skill GE Creator</h3>
+          <ul>
+            <li>53 gaya dasar + 1.378 gabungan 2 gaya + 23.426 gabungan 3 gaya</li>
+            <li>10 gaya ada versi gratisnya</li>
+            <li>Skill + jasa render: terima file skill dan video jadi (MP4) sesuai topik, bukan cuma petunjuk</li>
+            <li>Bisa sekalian jadwal upload, komentar sematan, balas komentar, dan analitik</li>
+            <li>Gaya khas Indonesia: wayang kulit, sisindiran, kisah nabi, drama keluarga</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARU: ANIMASI CERITA SINEMATIK 16:9 -->
+  <section class="block" id="baru53" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="featured wide">
+        <div>
+          <video class="featured-video wide" controls playsinline preload="metadata" poster="assets/contoh-53-animasi-cerita-sinematik-16x9-poster.jpg" src="assets/contoh-53-animasi-cerita-sinematik-16x9.mp4" aria-label="Contoh video gaya Animasi Cerita Sinematik 16:9"></video>
+          <div class="featured-cap">Contoh aslinya, 33 detik, layar lebar 16:9 — tekan ▶ untuk menonton. Tiga sahabat berjalan melewati warung, gang rumah, jembatan sawah, sampai depan rumah senja sambil berdialog.</div>
+        </div>
+        <div>
+          <div class="badges" style="margin-bottom:0"><span class="badge new">Baru · Gaya ke-53</span><span class="badge pro">Skill Pro</span><span class="badge video">▶ Ada Contoh Video</span></div>
+          <h2>Animasi Cerita Sinematik 16:9</h2>
+          <p>Animasi cerita layar lebar dengan lukisan digital semi-realistis: karakter remaja ramping berjalan pose demi pose, latar kampungnya detail dan berganti tiap adegan, kameranya berpindah lebar–sedang–dekat mengikuti alur — rasa film cerita, bukan kartun datar.</p>
+          <ul>
+            <li><b>Skala wajar:</b> orangnya lebih kecil dari rumah, warung, pohon, dan tiang listrik; pintu dan motor proporsional</li>
+            <li><b>Arah jalan benar:</b> tokoh melangkah ke kanan, latar tampak samping bergeser ke kiri sekecepatan langkahnya, kaki yang menapak tidak meluncur</li>
+            <li><b>Latar berganti mengikuti dialog</b> — jalan depan warung, gang rumah, jembatan sawah sore, depan rumah senja untuk punchline</li>
+            <li><b>Dialog tongkrongan bahasa Indonesia</b>, suara berbeda tiap karakter, subtitle putih kecil tanpa label nama</li>
+            <li>Cocok untuk <b>cerita sekolah, kampung, dan drama keluarga episode panjang</b> format YouTube 16:9</li>
+            <li><b>Batas jujurnya:</b> gerakan pose demi pose belum sehalus animasi gambar tangan penuh, dan mulut mengikuti irama bicara</li>
+          </ul>
+          <div class="btn-row" style="margin-top:0">
+            <button class="btn-create-featured" id="featured53Create" type="button">✍️ Buat Video dari Judul</button>
+            <button class="btn-copy" id="featured53Detail" type="button">Detail &amp; Prompt</button>
+            <a class="btn-ghost" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20pesan%20Skill%20%2B%20Render%20Video%20Jadi%20gaya%20Animasi%20Cerita%20Sinematik%2016%3A9.%20Topik%20videonya%3A%20..." target="_blank" rel="noopener" style="display:inline-flex;align-items:center">Pesan Skill + Video Jadi</a>
+            <a class="btn-ghost" href="#skill" style="display:inline-flex;align-items:center">Lihat di Katalog</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARU: ANIMASI CERITA DIALOG 2D + KARAKTER BLOK 3D -->
+  <section class="block" id="baru">
+    <div class="wrap">
+      <div class="showcase-duo">
+      <div class="featured duo">
+        <div>
+          <video class="featured-video" controls playsinline preload="metadata" poster="assets/contoh-52-animasi-cerita-dialog-2d-poster.jpg" src="assets/contoh-52-animasi-cerita-dialog-2d.mp4" aria-label="Contoh video gaya Animasi Cerita Dialog 2D"></video>
+          <div class="featured-cap">Contoh aslinya, 20 detik — tekan ▶ untuk menonton. Dua sahabat sekolah berdialog sambil berjalan, dirender program tanpa kuota video AI.</div>
+        </div>
+        <div>
+          <div class="badges" style="margin-bottom:0"><span class="badge new">Baru · Gaya ke-52</span><span class="badge pro">Skill Pro</span><span class="badge video">▶ Ada Contoh Video</span></div>
+          <h2>Animasi Cerita Dialog 2D</h2>
+          <p>Model animasi cerita yang lagi ramai: karakter orisinal GE Creator berjalan tampak samping sambil berdialog natural, ekspresinya hidup, dan latar detailnya bergeser mengikuti alur cerita — bukan karakter diam di depan latar kosong.</p>
+          <ul>
+            <li><b>Dialog bahasa Indonesia khas tongkrongan</b>, bergiliran antar karakter dengan punchline di akhir, mulut bergerak saat bicara</li>
+            <li><b>Suara sesuai karakternya</b> — karakter perempuan bersuara perempuan, laki-laki bersuara laki-laki, tiap tokoh beda suara</li>
+            <li>Kaki melangkah menapak, tangan berayun, ekspresi berubah mengikuti emosi; <b>latar bergeser</b> (koridor, halaman sekolah, kantin, warung, jalan kampung) mengikuti perjalanan tokohnya</li>
+            <li><b>Kamera mengikuti cerita</b> — menyamping mengikuti tokoh berjalan, mendekat saat dialog penting, bergeser saat tokoh berpindah tempat; tidak sama persis di setiap video</li>
+            <li>Label nama berwarna dan subtitle rapi; dirender program sehingga <b>tidak memakan kuota video AI</b></li>
+          </ul>
+          <div class="btn-row" style="margin-top:0">
+            <button class="btn-create-featured" id="featuredCreate" type="button">✍️ Buat Video dari Judul</button>
+            <button class="btn-copy" id="featuredDetail" type="button">Detail &amp; Prompt</button>
+            <a class="btn-ghost" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20pesan%20Skill%20%2B%20Render%20Video%20Jadi%20gaya%20Animasi%20Cerita%20Dialog%202D.%20Topik%20videonya%3A%20..." target="_blank" rel="noopener" style="display:inline-flex;align-items:center">Pesan Skill + Video Jadi</a>
+            <a class="btn-ghost" href="#skill" style="display:inline-flex;align-items:center">Lihat di Katalog</a>
+          </div>
+        </div>
+      </div>
+      <div class="featured duo">
+        <div>
+          <video class="featured-video" controls playsinline preload="metadata" poster="assets/contoh-blok-3d-dialog-poster.jpg" src="assets/contoh-blok-3d-dialog.mp4" aria-label="Contoh video gaya Karakter Blok 3D Dialog"></video>
+          <div class="featured-cap">Contoh aslinya, 34 detik — tekan ▶ untuk menonton. Karakter blok 3D berdialog di warung, dirender program 3D tanpa kuota video AI.</div>
+        </div>
+        <div>
+          <div class="badges" style="margin-bottom:0"><span class="badge new">Unggulan · Gaya ke-51</span><span class="badge pro">Skill Pro</span><span class="badge video">▶ Ada Contoh Video</span></div>
+          <h2>Karakter Blok 3D Dialog</h2>
+          <p>Gaya blok 3D yang lagi ramai: karakter badan kotak membulat berkepala besar berdialog antar karakter, latarnya detail dan cahayanya hangat seperti adegan film mini.</p>
+          <ul>
+            <li><b>Dialog langsung antar karakter</b> dengan suara berbeda-beda, label nama berwarna di atas subtitle untuk tiap yang bicara</li>
+            <li><b>Kamera close-up ganti sudut</b> mengikuti yang sedang bicara, sesekali shot lebar memperlihatkan latar</li>
+            <li><b>Latar detail mengikuti cerita</b> — warung, etalase, papan menu, meja, jalan — dengan cahaya sore hangat dan bayangan lembut</li>
+            <li>Cocok untuk <b>drama dialog pendek, komedi warung/sekolah/keluarga, dan cerita anak</b></li>
+            <li>Dirender program 3D sehingga <b>tidak memakan kuota video AI</b></li>
+          </ul>
+          <div class="btn-row" style="margin-top:0">
+            <button class="btn-create-featured" id="featured51Create" type="button">✍️ Buat Video dari Judul</button>
+            <button class="btn-copy" id="featured51Detail" type="button">Detail &amp; Prompt</button>
+            <a class="btn-ghost" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20pesan%20Skill%20%2B%20Render%20Video%20Jadi%20gaya%20Karakter%20Blok%203D%20Dialog.%20Topik%20videonya%3A%20..." target="_blank" rel="noopener" style="display:inline-flex;align-items:center">Pesan Skill + Video Jadi</a>
+            <a class="btn-ghost" href="#skill" style="display:inline-flex;align-items:center">Lihat di Katalog</a>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="block" id="paket">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Beli Skill-nya, Sekalian Video Jadinya</h2>
+          <p>Tiga pilihan, dari coba gratis sampai terima beres. Yang membedakan GE Creator: penjualan tidak berhenti di prompt — ada jasa rendernya, jadi kamu terima video yang benar-benar jadi.</p>
+        </div>
+      </div>
+      <div class="packs">
+        <div class="pack">
+          <span class="pack-tag">Gratis</span>
+          <h3>Coba Dulu</h3>
+          <p class="for">Untuk merasakan dulu rasa gayanya sebelum pesan.</p>
+          <ul>
+            <li>Prompt pemicu <b>10 gaya versi gratis</b>, salin langsung dari katalog di bawah</li>
+            <li>Racik gaya gabungan sendiri dari 2–3 gaya dasar</li>
+            <li>Unduh file skill (.md) gaya gratisnya</li>
+            <li>Render sendiri pakai AI / program pilihanmu</li>
+          </ul>
+          <a class="pack-cta" href="#skill">Lihat 10 Gaya Gratis</a>
+        </div>
+        <div class="pack">
+          <span class="pack-tag">Skill Pro</span>
+          <h3>Skill Lengkap, Render Sendiri</h3>
+          <p class="for">Untuk kreator yang mau produksi sendiri berulang-ulang.</p>
+          <ul>
+            <li><b>43 gaya Skill Pro</b> + workflow produksi lengkapnya</li>
+            <li>File skill bisa diunduh dan dipasang di Gemini, Claude, atau ChatGPT</li>
+            <li>Struktur naskah &amp; hook 3 detik, aturan visual per adegan, subtitle karaoke</li>
+            <li>Panduan render langkah demi langkah + checklist anti konten berulang</li>
+          </ul>
+          <a class="pack-cta" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20tanya%20paket%20Skill%20Pro%20Perpustakaan%20Skill%20GE%20Creator." target="_blank" rel="noopener">Tanya Skill Pro via WhatsApp</a>
+        </div>
+        <div class="pack hot">
+          <span class="pack-tag">Unggulan · Terima Beres</span>
+          <h3>Skill Pro + Render Video Jadi</h3>
+          <p class="for">Dapat skill-nya, plus videonya kami yang buatkan sampai jadi.</p>
+          <ul>
+            <li><b>Semua isi Skill Pro</b> — file skill tetap jadi milikmu</li>
+            <li><b>Video jadi (MP4) sesuai topikmu</b>, kami yang renderkan</li>
+            <li>Format 9:16 / 16:9, voice over bahasa Indonesia + subtitle karaoke</li>
+            <li><b>Tanpa kuota video AI</b> — dirender program, bukan generator video</li>
+            <li>Bisa sekalian dibantu jadwal upload dan komentar sematan</li>
+          </ul>
+          <a class="pack-cta" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20pesan%20Skill%20Pro%20%2B%20Render%20Video%20Jadi.%20Gaya%20yang%20saya%20mau%3A%20...%20Topik%20videonya%3A%20..." target="_blank" rel="noopener">Pesan Skill + Video Jadi</a>
+        </div>
+      </div>
+      <p class="pack-note"><b>Harga</b> menyesuaikan gaya, durasi, dan jumlah video — tanya dulu via WhatsApp, tidak ada kewajiban pesan. Contoh hasil gayanya juga bisa diminta lewat WhatsApp sebelum memutuskan. <b>Catatan jujur soal kuota:</b> kalau kamu memakai file skill sendiri di Gemini/Flow untuk membuat versi AI yang lebih halus, itu memakai kuota akunmu sendiri. Kalau kami yang renderkan, kuota video tidak terpakai sama sekali.</p>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <div class="filters" id="skill">
+    <div class="wrap">
+      <div class="chip-row" id="accessRow">
+        <button class="chip on" data-access="semua" type="button">Semua akses</button>
+        <button class="chip" data-access="gratis" type="button">Ada Versi Gratis (10)</button>
+        <button class="chip" data-access="pro" type="button">Skill Pro (43)</button>
+        <button class="chip" data-access="tersimpan" type="button">★ Tersimpan</button>
+      </div>
+      <div class="chip-row cat-row" id="catRow"></div>
+    </div>
+  </div>
+
+  <!-- 50 STYLES -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Semua Gaya GE Creator</h2>
+          <p>Beri bintang pada gaya yang paling membantumu. Tekan <b style="color:var(--amber)">✍️ Buat Video dari Judul</b> di tiap kartu untuk memasukkan judul dan langsung dapat ide cerita, alur adegan, serta preview storyboard sebelum generate. Klik <b style="color:var(--text)">Detail &amp; Prompt</b> untuk menyalin perintah pemicunya atau mengunduh file skill-nya. <b style="color:var(--text)">53 dari 53 gaya sudah ada contoh videonya</b> — semua gaya katalog, dari Kartun 2D Datar, Stickman, Chibi, Komik, Motion Graphic, Kinetic Typography, Peta Satelit, Peta Vektor, Whiteboard, Blueprint, Isometrik, 3D Sederhana Programatik, Pixel Art, Paper Cutout, Kolase, Siluet, Parallax, Neon Glow, Retro / Vintage, Cat Air, Clay / Lempung 2D, Dashboard Data, Slideshow Sinematik, Audiogram, Visualizer Musik, Stop Motion Program, Anime 2D Sederhana, Kartun Edukasi Anak, Doodle, Wayang Kulit, Origami, Low Poly, Voxel, Diorama / Miniatur, Globe Berputar, Tata Surya, Diagram Anatomi / Teknik, Flowchart / Mind Map, Simulasi Chat HP, Mockup HP / Aplikasi, Gaya Berita TV, Dokumenter Arsip, Before–After Slider, Split Screen, Glassmorphism, Cyberpunk / Neon Kota, Vaporwave / Retro 80-an, Ukiyo-e / Jepang Klasik, Felt / Kain, sampai Gradient Mesh, ditambah Karakter Blok 3D Dialog, Animasi Cerita Dialog 2D, dan Animasi Cerita Sinematik 16:9. Tekan ▶ pada gambar kartunya untuk menonton langsung, semuanya dengan standar kualitas yang sama.</p>
+        </div>
+      </div>
+      <p class="result-line" id="resultLine"></p>
+      <div class="grid enter" id="grid"></div>
+      <div class="empty" id="empty"><b>Gaya tidak ditemukan</b>Coba kata kunci lain, atau hapus filter yang sedang aktif.</div>
+    </div>
+  </section>
+
+  <!-- COMBINED -->
+  <section class="block" id="gabungan">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Gaya Gabungan Unggulan</h2>
+          <p>Dua atau tiga gaya dasar digabung jadi rasa visual baru. Ini 24 gabungan yang paling praktis dan hasilnya bagus — di luar itu masih ada ribuan kombinasi lain yang bisa diracik sendiri di bawah.</p>
+        </div>
+      </div>
+      <div class="grid enter" id="comboGrid"></div>
+    </div>
+  </section>
+
+  <!-- BUILDER -->
+  <section class="block" id="racik">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2>Racik Gaya Gabungan Sendiri</h2>
+          <p>Pilih 2–3 gaya dasar, tulis topik videomu, lalu salin prompt-nya. Tempel ke AI-mu, atau kirim ke GE Creator untuk direnderkan jadi video.</p>
+        </div>
+      </div>
+      <div class="builder">
+        <div class="builder-grid">
+          <div>
+            <div class="field">
+              <label>Pilih gaya <span>(gaya ke-3 boleh dikosongkan)</span></label>
+              <div class="pick-row">
+                <select id="pick1" aria-label="Gaya pertama"></select>
+                <select id="pick2" aria-label="Gaya kedua"></select>
+                <select id="pick3" aria-label="Gaya ketiga"></select>
+              </div>
+            </div>
+            <div class="combo-preview" id="comboPreview"></div>
+            <div class="field">
+              <label for="topic">Topik / judul video</label>
+              <input id="topic" type="text" placeholder="Contoh: Kenapa tagihan air bisa naik padahal rumah kosong?">
+            </div>
+            <div class="field">
+              <label>Format</label>
+              <div class="pill-row" id="formatRow">
+                <button class="pill on" data-format="9:16 (Shorts/Reels/TikTok)" type="button">9:16 Shorts</button>
+                <button class="pill" data-format="16:9 (YouTube)" type="button">16:9 YouTube</button>
+                <button class="pill" data-format="1:1 (Feed)" type="button">1:1 Feed</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Durasi</label>
+              <div class="pill-row" id="durRow">
+                <button class="pill on" data-dur="30–45 detik" type="button">30–45 detik</button>
+                <button class="pill" data-dur="60 detik" type="button">60 detik</button>
+                <button class="pill" data-dur="3–5 menit" type="button">3–5 menit</button>
+                <button class="pill" data-dur="8–12 menit" type="button">8–12 menit</button>
+              </div>
+            </div>
+            <p class="math-note">Hitungannya: 53 gaya digabung dua-dua = <b>1.378 kombinasi</b>. Digabung tiga-tiga = <b>23.426 kombinasi</b>. Tidak semua masuk akal — pixel art ketemu cat air akan bertabrakan — makanya ada daftar gabungan unggulan di atas.</p>
+          </div>
+          <div>
+            <div class="field" style="margin-bottom:0">
+              <label for="promptOut">Prompt siap tempel</label>
+              <textarea class="prompt-out" id="promptOut" readonly></textarea>
+            </div>
+            <div class="btn-row">
+              <button class="btn-copy" id="copyBuilder" type="button">Salin Prompt</button>
+              <button class="btn-ghost" id="dlBuilder" type="button">Unduh File Skill (.md)</button>
+              <a class="btn-ghost" id="waBuilder" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center">Pesan Skill + Render via WA</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="block" id="cara">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Cara Pakainya</h2></div></div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Pilih gaya, lalu masukkan judul</h3>
+          <p>Ambil satu dari 53 gaya dasar atau gaya gabungan, tekan <b style="color:var(--amber)">✍️ Buat Video dari Judul</b> di kartunya, tulis judulmu — langsung jadi ide cerita, alur adegan, dan preview storyboard yang bisa diputar sebelum generate. Bisa juga racik kombinasi versimu sendiri dari 2–3 gaya.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Pilih paket: skill saja atau plus render</h3>
+          <p>Skill adalah file petunjuk terstruktur untuk Gemini, Claude, atau ChatGPT. Ambil Skill Pro kalau mau render sendiri, atau Skill Pro + Render kalau mau terima beres — kirim topik videomu lewat WhatsApp.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Terima skill + video jadi</h3>
+          <p>Videonya digambar dan digerakkan program, bukan generator video AI, jadi kuota video tidak tersentuh. Kamu terima file skill-nya dan MP4 siap upload, dan bisa sekalian dibantu jadwal upload-nya.</p>
+        </div>
+      </div>
+
+      <div class="pro-box">
+        <div>
+          <h2>Tidak mau ribet render sendiri?</h2>
+          <p>Ambil paket <b style="color:#fff">Skill Pro + Render Video Jadi</b>: kamu tetap dapat file skill dan workflow lengkapnya (struktur naskah, hook 3 detik, aturan visual, subtitle karaoke, checklist anti konten berulang), dan videonya kami renderkan sampai MP4 siap upload — tanpa kuota video AI. Cukup kirim gaya pilihan dan topik videomu lewat WhatsApp.</p>
+        </div>
+        <div class="pro-actions">
+          <a class="wa" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20pesan%20Skill%20Pro%20%2B%20Render%20Video%20Jadi.%20Gaya%20yang%20saya%20mau%3A%20...%20Topik%20videonya%3A%20..." target="_blank" rel="noopener">Pesan Skill + Video Jadi via WhatsApp</a>
+          <a class="ghost" href="#paket">Lihat Pilihan Paket</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Perpustakaan Skill GE Creator</b> · Zafhran Mirza Digital · Kuningan, Jawa Barat<br>
+    53 gaya dasar · 1.378 gabungan 2 gaya · 23.426 gabungan 3 gaya · 0 kuota video AI.<br>
+    Dijual sebagai skill + jasa render video jadi (MP4 siap upload), bukan prompt saja.<br>
+    Batas jujurnya: orang realistis bergerak dan berbicara seperti film tetap butuh generator video AI. Semua gaya di sini adalah gambar dan animasi program.
+    <div class="developer-credit">Developer: Galuh Erlangga, ST</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal-video-wrap" id="mVideoWrap" hidden><video id="mVideo" controls playsinline preload="metadata" aria-label="Contoh video gaya ini"></video></div>
+    <div class="tile" id="mTile"></div>
+    <div class="modal-body">
+      <button class="close-x" id="mClose" type="button" aria-label="Tutup">✕</button>
+      <h3 id="mTitle"></h3>
+      <div class="badges" id="mBadges"></div>
+      <p id="mDesc"></p>
+      <div class="fit" id="mFit"></div>
+      <textarea class="prompt-out" id="mPrompt" readonly></textarea>
+      <div class="btn-row">
+        <button class="btn-create-featured" id="mCreate" type="button">✍️ Buat Video dari Judul</button>
+        <button class="btn-copy" id="mCopy" type="button">Salin Prompt</button>
+        <button class="btn-ghost" id="mDownload" type="button">Unduh File Skill (.md)</button>
+        <a class="btn-ghost" id="mWa" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center">Pesan Skill + Video Jadi</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BUAT DARI JUDUL -->
+<div class="creator-overlay" id="creatorOverlay" role="dialog" aria-modal="true" aria-labelledby="crHeading">
+  <div class="creator">
+    <div class="creator-head">
+      <div style="flex:1;min-width:0">
+        <div class="badges" style="margin-bottom:8px"><span class="badge new">✍️ Buat dari Judul</span><span class="badge video" id="crStyleBadge"></span></div>
+        <h3 id="crHeading">Masukkan judul, langsung jadi cerita</h3>
+        <p id="crStyleDesc"></p>
+      </div>
+      <button class="close-x" id="crClose" type="button" aria-label="Tutup panel Buat dari Judul">✕</button>
+    </div>
+    <div class="creator-body">
+      <div class="creator-steps" aria-hidden="true">
+        <span><b>1</b> Tulis judul</span><span><b>2</b> Ide &amp; alur adegan</span><span><b>3</b> Preview storyboard</span><span><b>4</b> Generate jadi video</span>
+      </div>
+
+      <div class="cr-field">
+        <label for="crTitle">Judul video kamu <span>— satu kalimat saja, sisanya dibuatkan</span></label>
+        <input class="cr-title" id="crTitle" type="text" maxlength="110" placeholder="Contoh: Rumah Kosong Sebulan, Tagihan Air Malah Naik!" autocomplete="off">
+        <div class="cr-examples" id="crExamples"></div>
+      </div>
+
+      <div class="cr-grid2">
+        <div class="cr-field">
+          <label>Durasi video</label>
+          <div class="cr-pills" id="crDurRow">
+            <button class="cr-pill" data-crdur="7 detik" type="button">7 detik</button>
+            <button class="cr-pill on" data-crdur="30 detik" type="button">30 detik</button>
+            <button class="cr-pill" data-crdur="1 menit" type="button">1 menit</button>
+          </div>
+        </div>
+        <div class="cr-field">
+          <label>Hasil yang dibuatkan</label>
+          <div class="cr-pills" id="crModeRow">
+            <button class="cr-pill" data-crmode="ide" type="button">Ide Cerita saja</button>
+            <button class="cr-pill" data-crmode="naskah" type="button">Cerita + Naskah Dialog</button>
+            <button class="cr-pill on" data-crmode="siap" type="button">Siap Generate</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-generate" id="crGenerate" type="button">✨ Buat Ide &amp; Cerita dari Judul Ini</button>
+      <div class="cr-note"><b>Jujur dulu sebelum generate:</b> yang kamu lihat di bawah adalah <b>preview storyboard</b> — gambar adegannya memakai poster contoh gaya ini, dan latar tiap adegan di video final digambar ulang berbeda mengikuti alur (bukan poster yang sama diulang). Video jadinya dirender setelah kamu pesan lewat tombol hijau di bawah. Render program GE Creator <b>tanpa kuota video AI</b>; kecuali kamu memilih generate sendiri model AI (misalnya Gemini/Flow), itu memakai kuota akunmu sendiri.</div>
+
+      <div class="cr-result" id="crResult" hidden>
+        <h4>💡 Ide ceritanya</h4>
+        <div class="cr-idea" id="crIdea"></div>
+
+        <h4>🏷️ Judul alternatif <span style="color:var(--muted);font-size:13.5px;font-weight:600">(klik untuk memakai judul itu)</span></h4>
+        <div class="cr-alt" id="crAlt"></div>
+
+        <h4>🎬 Alur adegan <span style="color:var(--muted);font-size:13.5px;font-weight:600" id="crSceneMeta"></span></h4>
+        <div class="cr-scenes" id="crScenes"></div>
+
+        <h4>👀 Preview sebelum generate</h4>
+        <p style="color:var(--muted);line-height:1.65;margin:0 0 14px;font-size:14.5px">Tekan <b style="color:var(--text)">Putar Preview</b> — adegannya jalan satu-satu dengan subtitle seperti video aslinya (dipercepat untuk pratinjau). Kurang sreg? Ubah judulnya atau acak lagi, sebelum video beneran dibuat.</p>
+        <div class="preview-wrap" id="pvWrap">
+          <div>
+            <div class="preview-stage" id="pvStage">
+              <img id="pvImg" alt="Gambar adegan pratinjau storyboard">
+              <div class="preview-fallback" id="pvFallback" hidden></div>
+              <div class="preview-shade"></div>
+              <div class="preview-top"><span class="pv-style" id="pvStyle"></span><span id="pvCount"></span></div>
+              <div class="preview-place" id="pvPlace"></div>
+              <div class="preview-sub"><span class="pv-name" id="pvName"></span><span class="pv-line" id="pvLine"></span></div>
+              <div class="preview-progress" id="pvProgress"></div>
+            </div>
+            <div class="preview-controls">
+              <button class="btn-ghost" id="pvPrev" type="button" aria-label="Adegan sebelumnya">⏮</button>
+              <button class="btn-play" id="pvPlay" type="button">▶ Putar Preview</button>
+              <button class="btn-ghost" id="pvNext" type="button" aria-label="Adegan berikutnya">⏭</button>
+            </div>
+            <div class="preview-controls" style="margin-top:9px">
+              <button class="btn-ghost" id="crEditTitle" type="button">✏️ Ubah Judul</button>
+              <button class="btn-ghost" id="crShuffle" type="button">🎲 Acak Lagi</button>
+            </div>
+          </div>
+          <div class="storyboard" id="crStoryboard"></div>
+        </div>
+
+        <div class="cr-final">
+          <div class="cr-final-row">
+            <a class="btn-final-wa" id="crWa" href="#" target="_blank" rel="noopener">🎬 Generate Jadi Video — Pesan via WhatsApp</a>
+            <button class="btn-final-copy" id="crCopyPrompt" type="button">📋 Salin Prompt Siap Generate</button>
+          </div>
+          <p style="color:var(--muted);font-size:13.5px;line-height:1.65;margin:11px 0 0">Tombol hijau membuka WhatsApp <b style="color:var(--text)">Zafhran Mirza Digital 0851-7542-5058</b> dengan pesan terisi otomatis (gaya, judul, durasi, ide, dan adegan hasil preview) untuk jasa render video jadi. Tombol salin untuk yang mau generate sendiri pakai Skill Pro.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ---------- DATA: 53 gaya dasar ----------
+var STYLES = [
+["Kartun 2D Datar","Kartun & Cerita",1,"Warna rata, karakter kecil, background berpindah tiap adegan. Gaya andalan cerita anak dan drama harian.","Cerita anak, drama keluarga, sisindiran, edukasi ringan","assets/contoh-01-kartun-2d-datar.mp4","assets/contoh-01-kartun-2d-datar-poster.jpg","Contoh 7 detik"],
+["Stickman","Kartun & Cerita",1,"Garis sederhana, fokus ke gerakan dan humor. Cepat dibuat, mudah dipahami semua umur.","Edukasi, tutorial praktis, solusi sehari-hari, humor","assets/contoh-02-stickman.mp4","assets/contoh-02-stickman-poster.jpg","Contoh 7 detik"],
+["Chibi","Kartun & Cerita",0,"Karakter kepala besar yang imut dengan ekspresi berlebihan dan gerakan lincah.","Konten anak, gaming, komedi pendek, maskot channel","assets/contoh-03-chibi.mp4","assets/contoh-03-chibi-poster.jpg","Contoh 7 detik"],
+["Komik","Kartun & Cerita",0,"Panel demi panel, balon kata, dan efek bunyi besar seperti komik cetak yang hidup.","Cerita bersambung, horor, aksi, adaptasi kisah","assets/contoh-04-komik.mp4","assets/contoh-04-komik-poster.jpg","Contoh 7 detik"],
+["Motion Graphic","Motion & Data",1,"Bentuk, ikon, angka, dan teks bergerak halus mengikuti voice over. Rapi dan profesional.","Explainer, profil usaha, iklan produk, edukasi bisnis","assets/contoh-05-motion-graphic.mp4","assets/contoh-05-motion-graphic-poster.jpg","Contoh 7 detik"],
+["Kinetic Typography","Motion & Data",0,"Kata-kata besar bergerak, membesar, dan berganti mengikuti suara kata per kata.","Quote, motivasi, lirik, hook pembuka, iklan","assets/contoh-06-kinetic-typography.mp4","assets/contoh-06-kinetic-typography-poster.jpg","Contoh 7 detik"],
+["Peta Satelit","Peta & Dunia",0,"Wilayah negara asli di atas peta satelit berisi bendera, kamera zoom masuk, logo dan kartu muncul satu-satu.","Perbandingan negara, perusahaan raksasa, geografi, fakta dunia","assets/contoh-07-peta-satelit.mp4","assets/contoh-07-peta-satelit-poster.jpg","Contoh 46 detik"],
+["Peta Vektor","Peta & Dunia",1,"Peta bersih warna rata dengan penanda lokasi, rute, dan label yang muncul bertahap.","Sejarah, perjalanan, penyebaran, wilayah layanan","assets/contoh-08-peta-vektor.mp4","assets/contoh-08-peta-vektor-poster.jpg","Contoh 7 detik"],
+["Whiteboard","Teknik & 3D",1,"Digambar tangan di papan putih, garis muncul seolah sedang ditulis langsung.","Penjelasan konsep, pelajaran sekolah, tutorial","assets/contoh-09-whiteboard.mp4","assets/contoh-09-whiteboard-poster.jpg","Contoh 7 detik"],
+["Blueprint","Teknik & 3D",0,"Garis putih presisi di latar biru teknik, lengkap dengan ukuran dan garis bantu.","Teknik, konstruksi, perpipaan, cara kerja alat","assets/contoh-10-blueprint.mp4","assets/contoh-10-blueprint-poster.jpg","Contoh 7 detik"],
+["Isometrik","Teknik & 3D",0,"Kota dan ruangan 3D miring dari atas, semua sisi terlihat rapi seperti maket digital.","Kota, denah usaha, proses kerja, profil kawasan","assets/contoh-11-isometrik.mp4","assets/contoh-11-isometrik-poster.jpg","Contoh 7 detik"],
+["3D Sederhana Programatik","Teknik & 3D",0,"Kubus, bangunan, dan objek 3D berputar dan tersusun oleh program, tanpa render berat.","Produk, bangunan, logo 3D, perbandingan ukuran","assets/contoh-12-3d-sederhana.mp4","assets/contoh-12-3d-sederhana-poster.jpg","Contoh 7 detik"],
+["Pixel Art","Seni & Tekstur",0,"Gaya game retro kotak-kotak dengan palet warna terbatas dan gerakan patah khas 8-bit.","Gaming, nostalgia, cerita petualangan retro","assets/contoh-13-pixel-art.mp4","assets/contoh-13-pixel-art-poster.jpg","Contoh 7 detik"],
+["Paper Cutout","Seni & Tekstur",0,"Potongan kertas berlapis dengan bayangan lembut, bergerak seperti teater kertas.","Dongeng, kisah anak, cerita rakyat","assets/contoh-14-paper-cutout.mp4","assets/contoh-14-paper-cutout-poster.jpg","Contoh 7 detik"],
+["Kolase","Seni & Tekstur",0,"Foto, teks, stiker, dan coretan digabung bebas seperti scrapbook yang bergerak.","Promo, testimoni, rangkuman acara, konten santai","assets/contoh-15-kolase.mp4","assets/contoh-15-kolase-poster.jpg","Contoh 7 detik"],
+["Siluet","Seni & Tekstur",0,"Bayangan hitam tegas di latar berwarna gradasi, dramatis dan elegan.","Kisah inspiratif, horor, puisi, pembuka cerita","assets/contoh-16-siluet.mp4","assets/contoh-16-siluet-poster.jpg","Contoh 7 detik"],
+["Parallax","Cahaya & Suasana",0,"Lapisan background bergerak beda kecepatan sehingga terasa dalam seperti diorama hidup.","Cerita perjalanan, latar kartun, slideshow sinematik","assets/contoh-17-parallax.mp4","assets/contoh-17-parallax-poster.jpg","Contoh 7 detik"],
+["Neon Glow","Cahaya & Suasana",0,"Garis dan teks menyala di latar gelap, berdenyut mengikuti irama atau suara.","Musik, gaming, teknologi, konten malam","assets/contoh-18-neon-glow.mp4","assets/contoh-18-neon-glow-poster.jpg","Contoh 7 detik"],
+["Retro / Vintage","Seni & Tekstur",0,"Warna lama, grain film, dan tipografi jadul seperti rekaman era dulu.","Nostalgia, sejarah, musik lawas, dokumenter","assets/contoh-19-retro.mp4","assets/contoh-19-retro-poster.jpg","Contoh 7 detik"],
+["Cat Air","Seni & Tekstur",0,"Lembut seperti lukisan cat air, warna menyebar dan menyatu perlahan.","Dongeng, puisi, kisah islami, ucapan hari raya","assets/contoh-20-cat-air.mp4","assets/contoh-20-cat-air-poster.jpg","Contoh 7 detik"],
+["Clay / Lempung 2D","Seni & Tekstur",0,"Bentuk membulat seperti plastisin dengan tekstur lembut dan gerakan memantul.","Anak-anak, humor, iklan makanan, maskot","assets/contoh-21-clay-2d.mp4","assets/contoh-21-clay-2d-poster.jpg","Contoh 7 detik"],
+["Dashboard Data","Motion & Data",0,"Grafik, kartu angka besar, dan panel statistik bergerak seperti layar analitik.","Perbandingan angka, ranking, keuangan, statistik channel","assets/contoh-22-dashboard-data.mp4","assets/contoh-22-dashboard-data-poster.jpg","Contoh 7 detik"],
+["Slideshow Sinematik","Layar & Musik",1,"Foto digerakkan kamera perlahan, teks dan judul muncul sinematik.","Kenangan, profil, katalog produk, ucapan","assets/contoh-23-slideshow-sinematik.mp4","assets/contoh-23-slideshow-sinematik-poster.jpg","Contoh 7 detik"],
+["Audiogram","Layar & Musik",1,"Gelombang suara dan teks berjalan untuk konten audio dan podcast.","Podcast, ceramah, cerita audio, quote suara","assets/contoh-24-audiogram.mp4","assets/contoh-24-audiogram-poster.jpg","Contoh 7 detik"],
+["Visualizer Musik","Layar & Musik",0,"Bar dan lingkaran bergerak mengikuti irama lagu secara real-time.","Video musik, lirik, rilisan lagu, karaoke","assets/contoh-25-visualizer-musik.mp4","assets/contoh-25-visualizer-musik-poster.jpg","Contoh 7 detik"],
+["Stop Motion Program","Kartun & Cerita",0,"Gerakan patah-patah disengaja seperti animasi boneka, dibuat program frame demi frame.","Komedi, cerita anak, iklan produk kecil","assets/contoh-26-stop-motion-program.mp4","assets/contoh-26-stop-motion-program-poster.jpg","Contoh 7 detik"],
+["Anime 2D Sederhana","Kartun & Cerita",0,"Mata besar, ekspresi kuat, background langit dramatis khas anime.","Cerita remaja, aksi, romansa, adaptasi kisah","assets/contoh-27-anime-2d-sederhana.mp4","assets/contoh-27-anime-2d-sederhana-poster.jpg","Contoh 7 detik"],
+["Kartun Edukasi Anak","Kartun & Cerita",1,"Warna cerah, bentuk besar, teks besar — dirancang supaya anak langsung paham.","Doa anak, huruf, angka, warna, lagu anak","assets/contoh-28-kartun-edukasi-anak.mp4","assets/contoh-28-kartun-edukasi-anak-poster.jpg","Contoh 7 detik"],
+["Doodle","Seni & Tekstur",1,"Coretan tangan bebas, panah, dan lingkaran penanda seperti catatan di buku.","Penjelasan santai, review, tips, catatan belajar","assets/contoh-29-doodle.mp4","assets/contoh-29-doodle-poster.jpg","Contoh 7 detik"],
+["Wayang Kulit","Tradisional",0,"Bayangan dan ornamen batik khas wayang, gerak halus seperti dalang memainkan kelir.","Cerita rakyat, kisah pewayangan, budaya Sunda/Jawa","assets/contoh-30-wayang-kulit-batik.mp4","assets/contoh-30-wayang-kulit-batik-poster.jpg","Contoh 7 detik"],
+["Origami","Seni & Tekstur",0,"Bentuk lipatan kertas bersudut yang membuka dan berubah jadi bentuk baru.","Transformasi, logo, cerita anak, pembuka video","assets/contoh-31-origami.mp4","assets/contoh-31-origami-poster.jpg","Contoh 7 detik"],
+["Low Poly","Seni & Tekstur",0,"Segitiga-segitiga warna seperti kristal membentuk hewan, kota, dan lanskap.","Alam, hewan, kota, latar teknologi","assets/contoh-32-low-poly.mp4","assets/contoh-32-low-poly-poster.jpg","Contoh 7 detik"],
+["Voxel","Seni & Tekstur",0,"Kubus-kubus kecil menyusun dunia seperti Minecraft, kamera mengelilingi.","Gaming, kota mini, bangunan, edukasi anak","assets/contoh-33-voxel.mp4","assets/contoh-33-voxel-poster.jpg","Contoh 7 detik"],
+["Diorama / Miniatur","Peta & Dunia",0,"Kota kecil di dalam kotak, kamera mengelilingi seperti melihat maket hidup.","Kota, desa, kawasan wisata, profil wilayah","assets/contoh-34-diorama.mp4","assets/contoh-34-diorama-poster.jpg","Contoh 7 detik"],
+["Globe Berputar","Peta & Dunia",0,"Bola dunia 3D berputar, penanda lokasi dan garis rute muncul di permukaannya.","Fakta dunia, perjalanan, berita internasional","assets/contoh-35-globe-berputar.mp4","assets/contoh-35-globe-berputar-poster.jpg","Contoh 7 detik"],
+["Tata Surya","Peta & Dunia",0,"Planet mengorbit dengan skala perbandingan ukuran dan jarak yang bergerak.","Sains, astronomi, perbandingan ukuran raksasa","assets/contoh-36-tata-surya.mp4","assets/contoh-36-tata-surya-poster.jpg","Contoh 7 detik"],
+["Diagram Anatomi / Teknik","Teknik & 3D",0,"Bagian-bagian diberi label dan ditunjuk satu-satu mengikuti penjelasan.","Kesehatan, mesin, perpipaan, cara kerja tubuh/alat","assets/contoh-37-diagram-anatomi-teknik.mp4","assets/contoh-37-diagram-anatomi-teknik-poster.jpg","Contoh 7 detik"],
+["Flowchart / Mind Map","Motion & Data",0,"Kotak dan garis alur muncul bertahap sampai peta pikiran utuh.","Proses bisnis, langkah tutorial, ringkasan materi","assets/contoh-38-flowchart-mind-map.mp4","assets/contoh-38-flowchart-mind-map-poster.jpg","Contoh 7 detik"],
+["Simulasi Chat HP","Layar & Musik",0,"Pesan WhatsApp muncul satu-satu lengkap dengan centang dan typing indicator.","Drama chat, cerita horor chat, testimoni, komedi","assets/contoh-39-simulasi-chat-hp.mp4","assets/contoh-39-simulasi-chat-hp-poster.jpg","Contoh 7 detik"],
+["Mockup HP / Aplikasi","Layar & Musik",0,"Layar aplikasi ditunjukkan bergerak di dalam bingkai HP yang realistis.","Demo aplikasi, tutorial HP, promo jasa digital","assets/contoh-40-mockup-aplikasi.mp4","assets/contoh-40-mockup-aplikasi-poster.jpg","Contoh 7 detik"],
+["Gaya Berita TV","Motion & Data",0,"Lower third, ticker berjalan, dan peta studio seperti siaran berita televisi.","Berita lokal, pengumuman, laporan kegiatan","assets/contoh-41-berita-tv.mp4","assets/contoh-41-berita-tv-poster.jpg","Contoh 7 detik"],
+["Dokumenter Arsip","Peta & Dunia",0,"Foto lama, peta, dan teks tanggal disusun seperti film dokumenter sejarah.","Sejarah, biografi, peristiwa lama, profil tokoh","assets/contoh-42-dokumenter-arsip.mp4","assets/contoh-42-dokumenter-arsip-poster.jpg","Contoh 7 detik"],
+["Before–After Slider","Motion & Data",0,"Geser membandingkan dua gambar: sebelum dan sesudah, kiri dan kanan.","Edit foto, renovasi, hasil jasa, perbandingan produk","assets/contoh-43-before-after-slider.mp4","assets/contoh-43-before-after-slider-poster.jpg","Contoh 7 detik"],
+["Split Screen","Motion & Data",0,"Dua adegan berdampingan dibandingkan secara langsung dalam satu layar.","Versus, perbandingan, reaksi, dua sudut pandang","assets/contoh-44-split-screen.mp4","assets/contoh-44-split-screen-poster.jpg","Contoh 7 detik"],
+["Glassmorphism","Motion & Data",0,"Kartu kaca transparan modern melayang di atas latar warna lembut.","Teknologi, aplikasi, keuangan, profil premium","assets/contoh-45-glassmorphism.mp4","assets/contoh-45-glassmorphism-poster.jpg","Contoh 7 detik"],
+["Cyberpunk / Neon Kota","Cahaya & Suasana",0,"Kota malam lampu warna-warni, hujan cahaya, dan papan neon menyala.","Gaming, teknologi masa depan, musik elektronik","assets/contoh-46-cyberpunk.mp4","assets/contoh-46-cyberpunk-poster.jpg","Contoh 7 detik"],
+["Vaporwave / Retro 80-an","Seni & Tekstur",0,"Grid matahari terbenam, warna ungu-pink, dan estetika kaset era 80-an.","Musik retro, nostalgia, konten santai","assets/contoh-47-vaporwave.mp4","assets/contoh-47-vaporwave-poster.jpg","Contoh 7 detik"],
+["Ukiyo-e / Jepang Klasik","Seni & Tekstur",0,"Gelombang dan awan gaya lukisan Jepang klasik dengan palet warna tenang.","Cerita Jepang, alam, puisi, kisah samurai","assets/contoh-48-ukiyo-e.mp4","assets/contoh-48-ukiyo-e-poster.jpg","Contoh 7 detik"],
+["Felt / Kain","Seni & Tekstur",0,"Bentuk seperti potongan kain dijahit, tekstur lembut dan jahitan terlihat.","Anak-anak, kerajinan, dongeng hangat","assets/contoh-49-felt.mp4","assets/contoh-49-felt-poster.jpg","Contoh 7 detik"],
+["Gradient Mesh","Motion & Data",1,"Latar gradasi lembut bergerak perlahan dengan teks besar yang tegas.","Quote, iklan modern, pembuka presentasi, musik","assets/contoh-50-gradient-mesh.mp4","assets/contoh-50-gradient-mesh-poster.jpg","Contoh 7 detik"],
+["Karakter Blok 3D Dialog","Kartun & Cerita",0,"Karakter badan kotak membulat berkepala besar gaya blok 3D berdialog antar karakter dengan suara berbeda-beda. Label nama berwarna di atas subtitle, kamera close-up ganti sudut mengikuti yang bicara, latar detail (warung, etalase, papan menu, jalan) dengan cahaya sore hangat dan bayangan lembut — dirender program 3D, tanpa kuota video.","Drama dialog pendek, komedi warung/sekolah/keluarga, cerita anak, konten gaya blok 3D yang lagi ramai","assets/contoh-blok-3d-dialog.mp4","assets/contoh-blok-3d-dialog-poster.jpg","Contoh 34 detik"],
+["Animasi Cerita Dialog 2D","Kartun & Cerita",0,"Animasi cerita 2D dialog natural dengan karakter orisinal GE Creator: tokoh berjalan tampak samping (kaki melangkah, tangan berayun), ekspresi hidup berubah mengikuti emosi, mulut bergerak saat bicara, dan latar detail bergeser mengikuti alur. Dialog bahasa Indonesia khas tongkrongan bergiliran antar karakter dengan suara sesuai tokohnya dan punchline di akhir — kamera mengikuti cerita, tidak sama persis di setiap video.","Cerita sekolah & tongkrongan, komedi persahabatan, drama keluarga ringan, cerita anak, konten dialog bersambung","assets/contoh-52-animasi-cerita-dialog-2d.mp4","assets/contoh-52-animasi-cerita-dialog-2d-poster.jpg","Contoh 20 detik"],
+["Animasi Cerita Sinematik 16:9","Kartun & Cerita",0,"Animasi cerita layar lebar 16:9 lukisan digital semi-realistis: karakter remaja ramping berjalan pose demi pose, latar kampung detail berganti tiap adegan, kamera lebar–sedang–dekat mengikuti alur. Dialog tongkrongan bahasa Indonesia dengan suara berbeda tiap karakter dan subtitle putih kecil. Batas jujurnya: gerakan pose demi pose belum sehalus animasi gambar tangan, mulut mengikuti irama bicara.","Cerita sekolah & kampung, drama keluarga episode panjang, cerita persahabatan format YouTube 16:9","assets/contoh-53-animasi-cerita-sinematik-16x9.mp4","assets/contoh-53-animasi-cerita-sinematik-16x9-poster.jpg","Contoh 33 detik"]
+];
+
+var COMBOS = [
+["Peta Satelit + Dashboard Data","Wilayah negara berisi bendera, lalu kartu angka dan grafiknya muncul mengikuti voice over.","Perbandingan negara & perusahaan"],
+["Stickman + Whiteboard","Stickman digambar langsung di papan putih sambil menjelaskan langkah demi langkah.","Tutorial & edukasi"],
+["Kartun 2D + Parallax","Kartun datar dengan lapisan latar beda kecepatan, terasa dalam dan hidup.","Cerita anak & drama"],
+["Motion Graphic + Kinetic Typography","Ikon dan angka bergerak, kata kunci membesar mengikuti suara.","Explainer & iklan"],
+["Wayang Kulit + Siluet","Bayangan wayang dan ornamen batik di latar gradasi senja yang dramatis.","Cerita rakyat & budaya"],
+["Isometrik + Diorama","Kota mini miring dari atas di dalam kotak, kamera mengelilingi perlahan.","Profil kota & kawasan"],
+["Globe Berputar + Peta Satelit","Mulai dari bola dunia, zoom masuk sampai wilayah negara di peta satelit.","Fakta dunia"],
+["Simulasi Chat HP + Mockup Aplikasi","Chat masuk di layar HP, lalu aplikasinya dibuka dan ditunjukkan bergerak.","Drama chat & demo aplikasi"],
+["Neon Glow + Cyberpunk + Visualizer Musik","Kota neon malam berdenyut mengikuti irama lagu.","Video musik & gaming"],
+["Komik + Kolase + Doodle","Panel komik ditempeli stiker dan coretan tangan bebas.","Cerita santai & komedi"],
+["Chibi + Kartun Edukasi Anak","Karakter imut kepala besar mengajar doa, huruf, dan angka dengan teks besar.","Edukasi anak"],
+["Blueprint + Diagram Teknik","Garis biru teknik dengan label bagian yang ditunjuk satu-satu.","Perpipaan & mesin"],
+["Pixel Art + Voxel","Dunia kotak-kotak retro yang bisa diputar seperti maket game.","Gaming"],
+["Paper Cutout + Parallax","Lapisan kertas berlapis bergerak beda kecepatan seperti teater kertas hidup.","Dongeng & cerita rakyat"],
+["Cat Air + Ukiyo-e","Lukisan lembut bertemu gelombang klasik Jepang, tenang dan puitis.","Puisi & kisah islami"],
+["Low Poly + Globe Berputar","Bola dunia tersusun segitiga kristal warna-warni yang berputar.","Fakta dunia modern"],
+["Berita TV + Peta Vektor","Studio berita dengan peta wilayah dan ticker berjalan di bawah.","Berita lokal"],
+["Glassmorphism + Dashboard Data","Panel statistik kaca transparan melayang di latar gradasi premium.","Keuangan & analitik"],
+["Felt/Kain + Stop Motion","Boneka kain dijahit bergerak patah-patah khas stop motion.","Anak-anak & kerajinan"],
+["Anime 2D + Neon Glow","Karakter anime di kota malam dengan garis cahaya menyala.","Cerita remaja & aksi"],
+["Dokumenter Arsip + Peta Satelit","Foto lama dan tanggal, lalu lokasi peristiwanya di-zoom di peta satelit.","Sejarah"],
+["Origami + Low Poly","Lipatan kertas bersudut berubah jadi bentuk kristal segitiga.","Logo & transformasi"],
+["Tata Surya + 3D Programatik","Planet 3D mengorbit dengan perbandingan skala yang bergerak.","Sains & astronomi"],
+["Before–After + Split Screen","Dua sisi dibandingkan, lalu slider digeser untuk melihat bedanya.","Hasil jasa & edit foto"]
+];
+
+var HUES = [152,210,24,340,190,265,200,160,45,215,175,230,95,18,320,275,185,300,35,200,15,205,250,280,310,130,350,55,40,28,170,195,110,160,210,255,190,145,140,225,0,38,185,205,315,285,330,200,345,260,28,205,32];
+var PATTERNS = ["circles","bars","grid","wave","tri","dots"];
+
+// ---------- helpers ----------
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+var toastTimer;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2400)}
+function copyText(txt,msg){
+  function done(){toast(msg||"Prompt tersalin ✓")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback()})}else{fallback()}
+  function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("Gagal menyalin — salin manual dari kotaknya")}document.body.removeChild(ta)}
+}
+function download(name,txt){
+  var blob=new Blob([txt],{type:"text/markdown;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
+  toast("File skill terunduh ✓");
+}
+function tileSVG(hue,pattern){
+  var g="linear-gradient(145deg,hsl("+hue+",72%,34%),hsl("+((hue+45)%360)+",78%,16%))";
+  var shapes="";
+  if(pattern==="circles"){shapes='<circle cx="300" cy="26" r="52" fill="rgba(255,255,255,.16)"/><circle cx="332" cy="96" r="30" fill="rgba(255,255,255,.12)"/><circle cx="52" cy="108" r="24" fill="rgba(255,255,255,.10)"/>'}
+  else if(pattern==="bars"){for(var i=0;i<7;i++){var h=26+((i*37)%70);shapes+='<rect x="'+(196+i*24)+'" y="'+(128-h)+'" width="15" height="'+h+'" rx="4" fill="rgba(255,255,255,'+(0.10+i*0.03)+')"/>'}}
+  else if(pattern==="grid"){for(var x=0;x<6;x++)for(var y=0;y<3;y++){shapes+='<rect x="'+(210+x*26)+'" y="'+(18+y*36)+'" width="19" height="27" rx="5" fill="rgba(255,255,255,'+(((x+y)%3)*0.07+0.07)+')"/>'}}
+  else if(pattern==="wave"){shapes='<path d="M0 92 Q 60 52 120 86 T 240 80 T 360 66 V128 H0 Z" fill="rgba(255,255,255,.14)"/><path d="M0 108 Q 70 76 140 102 T 280 96 T 360 88 V128 H0 Z" fill="rgba(255,255,255,.12)"/><circle cx="306" cy="34" r="17" fill="rgba(255,255,255,.35)"/>'}
+  else if(pattern==="tri"){shapes='<path d="M220 128 L286 34 L352 128 Z" fill="rgba(255,255,255,.15)"/><path d="M268 128 L318 58 L360 128 Z" fill="rgba(255,255,255,.11)"/><circle cx="66" cy="40" r="13" fill="rgba(255,255,255,.22)"/>'}
+  else{for(var d=0;d<22;d++){shapes+='<circle cx="'+(190+((d*53)%165))+'" cy="'+(14+((d*31)%104))+'" r="'+(2+(d%4))+'" fill="rgba(255,255,255,.28)"/>'}}
+  return {bg:g,svg:'<svg viewBox="0 0 360 128" preserveAspectRatio="none" aria-hidden="true">'+shapes+'</svg>'};
+}
+function promptFor(name,desc,fit){
+  var extra=(name==="Karakter Blok 3D Dialog")?"\nAturan khusus Karakter Blok 3D Dialog:\n- 2–3 karakter badan kotak membulat berkepala besar gaya blok 3D, warna baju dan rambut/hijab berbeda tiap karakter.\n- Dialog langsung antar karakter (bukan voice over narator), suara tiap karakter berbeda, mulut membuka saat bicara.\n- Label nama berwarna di atas subtitle untuk tiap yang bicara.\n- Kamera close-up ganti sudut mengikuti yang bicara, sesekali shot lebar memperlihatkan latar.\n- Latar detail mengikuti cerita (warung, etalase, papan menu, meja, jalan, rumah), cahaya sore hangat dengan bayangan lembut.\n- Dirender program 3D, TANPA generator video AI — kuota video tidak terpakai.\n":(name==="Animasi Cerita Dialog 2D")?"\nAturan khusus Animasi Cerita Dialog 2D:\n- 2–3 karakter orisinal (bukan meniru karakter kreator lain), desain konsisten dari awal sampai akhir: rambut, baju, dan warna khas tiap tokoh tidak berubah.\n- Tokoh berjalan tampak samping: kaki melangkah menapak bergantian, tangan berayun, badan naik-turun halus mengikuti langkah; berhenti dan saling berhadapan saat dialog penting.\n- Dialog langsung antar karakter (bukan voice over narator), bahasa Indonesia natural khas tongkrongan, 3–6 giliran bicara, ditutup punchline. Suara sesuai karakternya: perempuan bersuara perempuan, laki-laki bersuara laki-laki, tiap tokoh beda suara. Mulut bergerak saat bicara, ekspresi berubah mengikuti emosi (senang, kaget, kesal, malu).\n- Label nama berwarna untuk tiap yang bicara, subtitle bahasa Indonesia rapi di bagian bawah.\n- Latar detail mengikuti alur dan bergeser di belakang tokoh yang berjalan (koridor dan halaman sekolah, kantin, papan pengumuman, warung, jalan kampung, rumah), lapisan depan-belakang bergerak beda kecepatan supaya terasa dalam.\n- Kamera mengikuti cerita, tidak sama persis di setiap video: menyamping mengikuti tokoh berjalan, mendekat saat dialog penting atau punchline, bergeser/mengitari saat tokoh berpindah tempat.\n- Durasi cerita 15–60 detik untuk Shorts/Reels/TikTok, bisa diperpanjang jadi episode bersambung.\n- Catatan kuota: dirender program oleh GE Creator TANPA generator video AI, jadi kuota video tidak terpakai. Bila pembeli membuat versi AI-nya sendiri memakai Gemini/Flow, itu memakai kuota akun pembeli sendiri.\n":(name==="Animasi Cerita Sinematik 16:9")?"\nAturan khusus Animasi Cerita Sinematik 16:9 (mengalahkan aturan umum di atas bila berbeda):\n- Format utama layar lebar 16:9 (YouTube), lukisan digital semi-realistis detail, cahaya senja hangat.\n- Kunci desain karakter: 2–3 karakter remaja ramping orisinal (bukan meniru karakter kreator lain), wajah, rambut, baju, dan warna khas tiap tokoh konsisten dari awal sampai akhir.\n- Lembar pose jalan 8 pose per karakter: kaki melangkah bergantian menapak, lengan berayun berlawanan, badan naik-turun halus; siklus pose berurutan maju, bukan mundur.\n- Pose mulut dialog: tertutup, terbuka kecil, terbuka lebar berganti mengikuti irama bicara tokoh yang sedang bicara; kepala mengangguk halus. Batas jujurnya: gerakan pose demi pose belum sehalus animasi gambar tangan penuh, dan mulut mengikuti irama bicara, bukan lip-sync per huruf.\n- Latar tampak samping berganti lokasi mengikuti alur, minimal 3–4 lokasi berbeda (misalnya jalan depan warung, gang rumah, jembatan sawah sore, depan rumah senja untuk punchline); latar yang sama tidak diulang terus.\n- Skala wajar: orang lebih kecil dari rumah, warung, pohon, dan tiang listrik; pintu lebih tinggi dari orang; motor/sepeda proporsional.\n- Arah jalan satu arah yang jelas: tokoh menghadap dan melangkah ke kanan, latar bergeser ke kiri, kecepatan latar disamakan dengan panjang langkah supaya kaki yang menapak tidak meluncur.\n- Kamera mengikuti alur: shot lebar memperlihatkan lokasi, shot sedang mengikuti tokoh berjalan dari samping, shot dekat saat dialog penting/punchline; gerakan kamera berbeda tiap adegan.\n- Dialog langsung antar karakter (bukan voice over narator), bahasa Indonesia natural khas tongkrongan, ditutup punchline. Suara berbeda tiap karakter dan sesuai tokohnya.\n- Subtitle putih kecil di bagian bawah, TANPA label nama berwarna.\n- Catatan kuota: dirender program oleh GE Creator TANPA generator video AI, jadi kuota video tidak terpakai. Bila pembeli membuat versi AI-nya sendiri memakai Gemini/Flow, itu memakai kuota akun pembeli sendiri.\n":"";
+  return "Buatkan video gaya "+name+" tentang [TULIS TOPIKMU DI SINI].\n\n"+
+  "Gaya visual: "+desc+"\n"+
+  "Cocok untuk: "+fit+".\n\n"+
+  "Aturan produksi:\n"+
+  "- Format 9:16 (Shorts/Reels/TikTok) atau 16:9 (YouTube), 30 FPS.\n"+
+  "- Hook kuat di 3 detik pertama, langsung ke inti masalah/pertanyaan.\n"+
+  "- Voice over bahasa Indonesia yang halus, subtitle karaoke kata per kata.\n"+
+  "- Background dan adegan berganti mengikuti alur, tidak diam seperti foto.\n"+
+  "- Setiap video harus berbeda nyata: cerita, lokasi, adegan, dan punchline tidak boleh sama dengan video sebelumnya.\n"+
+  "- Dirender dengan program (animasi/grafis), TANPA generator video AI — kuota video tidak terpakai.\n"+
+  "- Tutup dengan pertanyaan untuk memancing komentar.\n"+extra+"\n"+
+  "— Skill dari Perpustakaan Skill GE Creator (53 gaya dasar + gaya gabungan)";
+}
+function skillFile(name,desc,fit,akses){
+  return "# Skill: "+name+" — GE Creator\n\n"+
+  "- Akses: "+akses+"\n- Kuota video AI: 0 (dirender program)\n- Format: "+(name==="Animasi Cerita Sinematik 16:9"?"16:9 layar lebar (30 FPS)":"9:16 & 16:9 (30 FPS)")+"\n\n"+
+  "## Gaya visual\n"+desc+"\n\n## Cocok untuk\n"+fit+"\n\n## Prompt pemicu\n\n```\n"+promptFor(name,desc,fit)+"\n```\n\n"+
+  "## Catatan\nVersi Pro berisi workflow lengkap: struktur naskah, hook 3 detik, aturan visual per adegan, panduan render, dan checklist anti konten berulang.\nMau terima beres? Skill ini juga dijual sepaket dengan jasa render video jadi (MP4 siap upload, tanpa kuota video AI).\nPesan / tanya Skill Pro: WhatsApp 0851-7542-5058 (GE Creator / Zafhran Mirza Digital).\n";
+}
+
+// ---------- state ----------
+var state={access:"semua",cat:"Semua kategori",q:"",starred:{}};
+var CATS=["Semua kategori"];
+STYLES.forEach(function(s){if(CATS.indexOf(s[1])<0)CATS.push(s[1])});
+
+// category chips
+$("catRow").innerHTML=CATS.map(function(c){return '<button class="chip'+(c===state.cat?" on":"")+'" data-cat="'+esc(c)+'" type="button">'+esc(c)+"</button>"}).join("");
+$("catRow").addEventListener("click",function(e){
+  var b=e.target.closest("[data-cat]");if(!b)return;
+  state.cat=b.getAttribute("data-cat");
+  Array.prototype.forEach.call(this.children,function(ch){ch.classList.toggle("on",ch===b)});
+  render();
+});
+$("accessRow").addEventListener("click",function(e){
+  var b=e.target.closest("[data-access]");if(!b)return;
+  state.access=b.getAttribute("data-access");
+  Array.prototype.forEach.call(this.children,function(ch){ch.classList.toggle("on",ch===b)});
+  render();
+});
+$("search").addEventListener("input",function(){state.q=this.value.trim().toLowerCase();render()});
+$("savedBtn").addEventListener("click",function(){
+  state.access="tersimpan";
+  Array.prototype.forEach.call($("accessRow").children,function(ch){ch.classList.toggle("on",ch.getAttribute("data-access")==="tersimpan")});
+  render();
+  document.getElementById("skill").scrollIntoView({behavior:"smooth"});
+});
+
+// ---------- render 50 ----------
+function render(){
+  var list=STYLES.map(function(s,i){return {s:s,i:i}}).filter(function(o){
+    var s=o.s;
+    if(state.access==="gratis"&&!s[2])return false;
+    if(state.access==="pro"&&s[2])return false;
+    if(state.access==="tersimpan"&&!state.starred[o.i])return false;
+    if(state.cat!=="Semua kategori"&&s[1]!==state.cat)return false;
+    if(state.q&&(s[0]+" "+s[1]+" "+s[3]+" "+s[4]).toLowerCase().indexOf(state.q)<0)return false;
+    return true;
+  });
+  $("resultLine").innerHTML="<b>"+list.length+" dari "+STYLES.length+" gaya</b> ditampilkan"+(state.access==="tersimpan"?" · yang kamu beri bintang":"");
+  $("empty").style.display=list.length?"none":"block";
+  $("grid").innerHTML=list.map(function(o){
+    var s=o.s,t=tileSVG(HUES[o.i],PATTERNS[o.i%PATTERNS.length]);
+    var num=("0"+(o.i+1)).slice(-2);
+    var tileHtml=s[5]
+      ? '<div class="tile tile-has-video'+(s[0]==="Animasi Cerita Sinematik 16:9"?' wide':'')+'" style="--poster:url(\''+s[6]+'\')"><video class="tile-video" controls playsinline preload="none" poster="'+s[6]+'" src="'+s[5]+'" aria-label="Contoh video '+esc(s[0])+'"></video><span class="tile-num">'+num+'</span><span class="tile-cat">'+esc(s[1])+'</span></div>'
+      : '<div class="tile" data-num="'+num+'" style="background:'+t.bg+'">'+t.svg+'<span class="tile-num">'+num+'</span><span class="tile-cat">'+esc(s[1])+'</span></div>';
+    return '<article class="card">'+tileHtml+
+      '<div class="card-body"><h3>'+esc(s[0])+' by GE Creator</h3>'+
+      '<div class="badges">'+(s[2]?'<span class="badge free">Ada Versi Gratis</span>':'<span class="badge pro">Skill Pro</span>')+(s[5]?(o.i>=51?'<span class="badge new">Baru</span>':'')+'<span class="badge video">▶ Ada Contoh Video</span>':'')+'</div>'+
+      '<p>'+esc(s[3])+'</p>'+
+      '<div class="meta"><span>'+(s[0]==="Animasi Cerita Sinematik 16:9"?'16:9 Layar Lebar (30 FPS)':'9:16 &amp; 16:9 (30 FPS)')+'</span><span>Tanpa Kuota Video</span>'+(s[5]?'<span>'+esc(s[7]||"Contoh video")+'</span>':'')+'</div>'+
+      '<div class="card-actions">'+
+        '<button class="btn-detail" data-detail="'+o.i+'" type="button">👁 Detail &amp; Prompt</button>'+
+        '<button class="btn-icon'+(state.starred[o.i]?" starred":"")+'" data-star="'+o.i+'" type="button" aria-label="Beri bintang '+esc(s[0])+'">'+(state.starred[o.i]?"★":"☆")+'</button>'+
+        '<button class="btn-create" data-create="'+o.i+'" type="button">✍️ Buat Video dari Judul</button>'+
+      '</div></div></article>';
+  }).join("");
+}
+$("grid").addEventListener("click",function(e){
+  var star=e.target.closest("[data-star]");
+  if(star){
+    var i=star.getAttribute("data-star");
+    state.starred[i]=!state.starred[i];
+    if(!state.starred[i])delete state.starred[i];
+    $("savedCount").textContent=Object.keys(state.starred).length;
+    render();return;
+  }
+  var cre=e.target.closest("[data-create]");
+  if(cre){openCreator(STYLES[+cre.getAttribute("data-create")],+cre.getAttribute("data-create"),false);return}
+  var det=e.target.closest("[data-detail]");
+  if(det)openModal(STYLES[+det.getAttribute("data-detail")],+det.getAttribute("data-detail"));
+});
+
+// ---------- combos ----------
+$("comboGrid").innerHTML=COMBOS.map(function(c,i){
+  var hue=HUES[(i*7+3)%HUES.length],t=tileSVG(hue,PATTERNS[(i+2)%PATTERNS.length]);
+  return '<article class="card">'+
+    '<div class="tile" data-num="G'+("0"+(i+1)).slice(-2)+'" style="background:'+t.bg+'">'+t.svg+'<span class="tile-num">G'+("0"+(i+1)).slice(-2)+'</span><span class="tile-cat">Gaya Gabungan</span></div>'+
+    '<div class="card-body"><h3>'+esc(c[0])+'</h3>'+
+    '<div class="badges"><span class="badge combo">Gabungan Unggulan</span></div>'+
+    '<p>'+esc(c[1])+'</p>'+
+    '<div class="meta"><span>9:16 &amp; 16:9 (30 FPS)</span><span>Tanpa Kuota Video</span></div>'+
+    '<div class="card-actions"><button class="btn-detail" data-combo="'+i+'" type="button">👁 Detail &amp; Prompt</button><button class="btn-create" data-combo-create="'+i+'" type="button">✍️ Buat Video dari Judul</button></div>'+
+    '</div></article>';
+}).join("");
+$("comboGrid").addEventListener("click",function(e){
+  var bc=e.target.closest("[data-combo-create]");
+  if(bc){var cc=COMBOS[+bc.getAttribute("data-combo-create")];openCreator([cc[0],"Gaya Gabungan",0,cc[1],cc[2]],(+bc.getAttribute("data-combo-create")*7+3)%HUES.length,true);return}
+  var b=e.target.closest("[data-combo]");if(!b)return;
+  var c=COMBOS[+b.getAttribute("data-combo")];
+  openModal([c[0],"Gaya Gabungan",0,c[1],c[2]],( +b.getAttribute("data-combo")*7+3)%HUES.length,true);
+});
+
+// ---------- modal ----------
+var current=null;
+function openModal(s,hueIdx,isCombo){
+  current={s:s,isCombo:!!isCombo,hueIdx:hueIdx};
+  var t=tileSVG(HUES[hueIdx],PATTERNS[hueIdx%PATTERNS.length]);
+  $("mTile").style.background=t.bg;
+  $("mTile").innerHTML=t.svg+'<span class="tile-cat">'+esc(s[1])+'</span>';
+  var mv=$("mVideo");
+  if(s[5]){mv.src=s[5];mv.poster=s[6]||"";$("mVideoWrap").hidden=false;$("mVideoWrap").classList.toggle("wide",s[0]==="Animasi Cerita Sinematik 16:9");$("mTile").style.display="none"}
+  else{mv.pause();mv.removeAttribute("src");mv.load();$("mVideoWrap").hidden=true;$("mTile").style.display=""}
+  $("mTitle").textContent=s[0]+" by GE Creator";
+  $("mBadges").innerHTML=(isCombo?'<span class="badge combo">Gabungan Unggulan</span>':(s[2]?'<span class="badge free">Ada Versi Gratis</span>':'<span class="badge pro">Skill Pro</span>'))+(s[5]?(s[0]==="Animasi Cerita Dialog 2D"?'<span class="badge new">Baru · Gaya ke-52</span>':(s[0]==="Animasi Cerita Sinematik 16:9"?'<span class="badge new">Baru · Gaya ke-53</span>':''))+'<span class="badge video">▶ Contoh video di atas</span>':'');
+  $("mDesc").textContent=s[3];
+  $("mFit").innerHTML="<b>Cocok untuk:</b> "+esc(s[4])+"<br><b>Format:</b> "+(s[0]==="Animasi Cerita Sinematik 16:9"?"16:9 layar lebar (30 FPS)":"9:16 &amp; 16:9 (30 FPS)")+" · <b>Kuota video AI:</b> 0 — dirender program.<br><b>Paket:</b> ambil skill-nya saja, atau sekalian pesan video jadinya (MP4 sesuai topikmu) — kami yang renderkan.";
+  $("mWa").href="https://wa.me/6285175425058?text="+encodeURIComponent("Halo GE Creator, saya mau pesan Skill + Render Video Jadi gaya "+s[0]+". Topik videonya: ...");
+  $("mPrompt").value=promptFor(s[0],s[3],s[4]);
+  $("overlay").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function closeModal(){$("mVideo").pause();$("overlay").classList.remove("open");document.body.style.overflow=""}
+$("mClose").addEventListener("click",closeModal);
+$("overlay").addEventListener("click",function(e){if(e.target===this)closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("creatorOverlay").classList.contains("open"))closeModal()});
+$("mCopy").addEventListener("click",function(){copyText($("mPrompt").value)});
+$("mDownload").addEventListener("click",function(){
+  if(!current)return;var s=current.s;
+  download("skill-"+s[0].toLowerCase().replace(/[^a-z0-9]+/g,"-")+".md",
+    skillFile(s[0],s[3],s[4],current.isCombo?"Gaya Gabungan Unggulan":(s[2]?"Ada Versi Gratis":"Skill Pro")));
+});
+
+$("featuredDetail").addEventListener("click",function(){openModal(STYLES[51],51)});
+$("featured53Detail").addEventListener("click",function(){openModal(STYLES[52],52)});
+
+// ---------- builder ----------
+var builder={format:"9:16 (Shorts/Reels/TikTok)",dur:"30–45 detik"};
+function fillPick(id,allowEmpty,def){
+  var el=$(id);
+  el.innerHTML=(allowEmpty?'<option value="">— tanpa gaya ke-3 —</option>':"")+
+    STYLES.map(function(s,i){return '<option value="'+i+'">'+("0"+(i+1)).slice(-2)+" · "+esc(s[0])+"</option>"}).join("");
+  el.value=def;
+}
+fillPick("pick1",false,"6");   // Peta Satelit
+fillPick("pick2",false,"21");  // Dashboard Data
+fillPick("pick3",true,"");
+function pillRow(id,key){
+  $(id).addEventListener("click",function(e){
+    var b=e.target.closest("[data-"+key+"]");if(!b)return;
+    builder[key==="format"?"format":"dur"]=b.getAttribute("data-"+key);
+    Array.prototype.forEach.call(this.children,function(ch){ch.classList.toggle("on",ch===b)});
+    updateBuilder();
+  });
+}
+pillRow("formatRow","format");
+pillRow("durRow","dur");
+["pick1","pick2","pick3"].forEach(function(id){$(id).addEventListener("change",updateBuilder)});
+$("topic").addEventListener("input",updateBuilder);
+
+function builderData(){
+  var picks=[$("pick1").value,$("pick2").value,$("pick3").value].filter(function(v){return v!==""}).map(function(v){return STYLES[+v]});
+  var names=picks.map(function(s){return s[0]});
+  var topic=$("topic").value.trim()||"[TULIS TOPIKMU DI SINI]";
+  var prompt="Buatkan video gaya gabungan "+names.join(" + ")+" tentang "+topic+".\n\n"+
+    "Gabungan gayanya:\n"+picks.map(function(s){return "- "+s[0]+": "+s[3]}).join("\n")+"\n\n"+
+    "Aturan produksi:\n"+
+    "- Format "+builder.format+", durasi "+builder.dur+", 30 FPS.\n"+
+    "- Hook kuat di 3 detik pertama, langsung ke inti masalah/pertanyaan.\n"+
+    "- Voice over bahasa Indonesia yang halus, subtitle karaoke kata per kata.\n"+
+    "- Background dan adegan berganti mengikuti alur, tidak diam seperti foto.\n"+
+    "- Setiap video harus berbeda nyata: cerita, lokasi, adegan, dan punchline tidak boleh sama dengan video sebelumnya.\n"+
+    "- Dirender dengan program (animasi/grafis), TANPA generator video AI — kuota video tidak terpakai.\n"+
+    "- Tutup dengan pertanyaan untuk memancing komentar.\n\n"+
+    "— Racikan dari Perpustakaan Skill GE Creator (53 gaya dasar, 1.378 gabungan 2 gaya, 23.426 gabungan 3 gaya)";
+  return {names:names,prompt:prompt};
+}
+function updateBuilder(){
+  var d=builderData();
+  $("comboPreview").innerHTML=d.names.map(function(n,i){
+    return (i?'<span class="plus">+</span>':"")+"<span>"+esc(n)+"</span>";
+  }).join("");
+  $("promptOut").value=d.prompt;
+  $("waBuilder").href="https://wa.me/6285175425058?text="+encodeURIComponent("Halo GE Creator, saya mau pesan Skill + jasa render video jadi gaya gabungan "+d.names.join(" + ")+". Topik: "+($("topic").value.trim()||"(belum ditulis)")+". Format "+builder.format+", durasi "+builder.dur+".");
+}
+$("copyBuilder").addEventListener("click",function(){copyText(builderData().prompt,"Prompt gabungan tersalin ✓")});
+$("dlBuilder").addEventListener("click",function(){
+  var d=builderData();
+  download("skill-gabungan-"+d.names.join("-").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".md",
+    "# Skill Gabungan: "+d.names.join(" + ")+" — GE Creator\n\n- Kuota video AI: 0 (dirender program)\n- Format: "+builder.format+"\n- Durasi: "+builder.dur+"\n\n## Prompt pemicu\n\n```\n"+d.prompt+"\n```\n\nMau terima beres? Racikan ini juga bisa dipesan sepaket Skill + jasa render video jadi (MP4 siap upload, tanpa kuota video AI).\nPesan / tanya: WhatsApp 0851-7542-5058 (GE Creator / Zafhran Mirza Digital).\n");
+});
+
+// ---------- BUAT DARI JUDUL ----------
+var creator={style:null,hueIdx:0,isCombo:false,dur:"30 detik",mode:"siap",variation:0,result:null,sceneIdx:0,playing:false,timer:null,elapsed:0};
+var crSeedState=1;
+function crHash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function crRand(){crSeedState=(crSeedState+0x6D2B79F5)>>>0;var t=crSeedState;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296}
+function crPick(a){return a[Math.floor(crRand()*a.length)]}
+function crShuffle(a){var x=a.slice();for(var i=x.length-1;i>0;i--){var j=Math.floor(crRand()*(i+1));var t=x[i];x[i]=x[j];x[j]=t}return x}
+var CR_STOP="yang dan di ke dari ini itu ada tidak nggak kok malah jadi bisa buat untuk dengan karena saat waktu sudah belum akan lagi juga saja hanya lebih paling sangat amat banget ternyata kenapa mengapa bagaimana apa siapa kapan dimana mana dia mereka kami kita saya aku kamu nya pun lah kah si sang para sebuah seorang tentang seperti kalau kalo tapi namun atau serta antara dalam luar atas bawah depan belakang".split(" ");
+function crKeywords(title){
+  var words=title.toLowerCase().replace(/[^a-z0-9\s-]/g," ").split(/\s+/).filter(function(w){return w.length>2&&CR_STOP.indexOf(w)<0});
+  var out=[];words.forEach(function(w){if(out.indexOf(w)<0)out.push(w)});
+  return out.slice(0,4);
+}
+var CR_THEMES=[
+{keys:["air","tagihan","meteran","pdam","keran","pipa","bocor","sumur","ledeng"],
+ aNames:["Bu Sari","Bu Ani","Pak Haji Udin","Bu Yati"],aRole:"pelanggan",bNames:["Pak Dedi","Pak Bagus","Pak Rudi"],bRole:"petugas PDAM",
+ places:["depan rumah yang lama kosong, meteran kecil dekat tanah","jalan kampung pagi hari, deretan rumah tampak samping","samping rumah dekat rangkaian pipa dan keran belakang","loket pelayanan PDAM, antrean pelanggan di belakang","dapur rumah, ember dan galon berjajar","depan rumah saat senja, lampu teras baru menyala"],
+ masalah:"tagihan air yang tidak masuk akal",bukti:"angka meteran tetap berputar pelan padahal semua keran ditutup",
+ twists:["keran belakang rumah bocor kecil dan airnya merembes terus ke tanah","selang taman tertinggal terbuka di balik pagar sejak rumah ditinggal","pipa sambungan di dekat meteran rembes dan baru ketahuan setelah tanahnya digali sedikit"],
+ punch:["Yang naik bukan tagihannya saja, yang punya rumah ikut naik darah — untung ketahuan sebelum makin besar.","Misteri selesai: bukan hantu yang mandi tengah malam, kerannya yang bocor.","Sejak itu semua sambungan air dicek tiap malam. Tagihan turun, tidur pun nyenyak."]},
+{keys:["sekolah","guru","murid","ujian","kelas","kantin","pr","belajar","siswa","rapot"],
+ aNames:["Nia","Putri","Dimas","Raka"],aRole:"siswa",bNames:["Bimo","Salsa","Fajar","Tania"],bRole:"teman sekelas",
+ places:["koridor sekolah pagi hari, loker dan papan pengumuman","halaman sekolah, tiang bendera dan pohon rindang","kantin sekolah saat istirahat, meja-meja penuh","ruang kelas, papan tulis dan jendela besar","perpustakaan sekolah yang sepi","gerbang sekolah sore hari, teman-teman pulang"],
+ masalah:"kejadian aneh di sekolah yang bikin semua penasaran",bukti:"petunjuk kecil tertinggal di tempat yang tidak disangka",
+ twists:["pelakunya ternyata teman sendiri yang sedang menyiapkan kejutan","semua ini gara-gara salah paham satu kalimat di grup kelas","barang yang dicari sejak pagi ternyata ada di tasnya sendiri"],
+ punch:["Satu sekolah heboh, ternyata masalahnya cuma sebesar itu.","Yang paling panik justru yang paling dekat dengan jawabannya.","Besoknya kejadian ini jadi bahan bercandaan satu kelas."]},
+{keys:["ayam","warung","kopi","nasi","makan","lapar","bakso","sate","gorengan","dapur","masak","resep"],
+ aNames:["Raka","Dimas","Joko","Ujang"],aRole:"pelanggan warung",bNames:["Bu Tini","Mang Asep","Bu Warni"],bRole:"pemilik warung",
+ places:["jalan kampung menuju warung, spanduk menu terlihat","depan warung, etalase gorengan dan bangku panjang","dalam warung, meja kayu dan papan menu","dapur warung, wajan dan panci mengepul","bangku luar warung sore hari","depan warung saat senja, lampu gantung menyala"],
+ masalah:"urusan perut yang tidak bisa ditunda",bukti:"aroma masakan tercium sampai ujung gang",
+ twists:["menu yang dicari ternyata habis, tapi diganti menu rahasia yang lebih enak","yang ditunggu sejak tadi ternyata sudah duduk di bangku belakang","resepnya sederhana, yang bikin enak ternyata cara menyajikannya"],
+ punch:["Perut kenyang, dompet aman, yang kalah cuma gengsi.","Katanya cuma mampir, pulangnya bungkus dua.","Warungnya kecil, ceritanya yang besar."]},
+{keys:["uang","hutang","utang","kaya","miskin","gaji","bisnis","jualan","dagang","modal","untung","rugi","harga","mahal","murah","usaha","umkm","toko"],
+ aNames:["Pak Haji Udin","Bu Rina","Mas Yoga","Teh Maya"],aRole:"pemilik usaha kecil",bNames:["Dedi","Sinta","Rudi","Novi"],bRole:"tetangga sekaligus pelanggan pertama",
+ places:["depan toko kecil pagi hari, papan harga baru dipasang","dalam toko, rak barang dan meja kasir","pasar tradisional yang ramai","pinggir jalan tempat lapak dadakan","teras rumah, buku catatan dan kalkulator","depan toko saat senja, lampu etalase menyala"],
+ masalah:"usaha kecil yang hampir menyerah",bukti:"catatan penjualan menunjukkan pola yang selama ini terlewat",
+ twists:["pelanggan pertama datang dari orang yang selama ini cuma lewat","yang laris ternyata bukan barang utama, melainkan pendampingnya","harga dinaikkan sedikit, pembeli justru makin percaya"],
+ punch:["Modalnya kecil, yang besar ternyata keberaniannya mulai.","Dulu ditertawakan, sekarang ditanya resepnya.","Usaha jalan, hutang pelan-pelan ikut berkurang."]},
+{keys:["hantu","malam","kuburan","angker","seram","horor","kosong","tengah malam","penampakan"],
+ aNames:["Rian","Dedi","Fajar","Galih"],aRole:"penjaga malam",bNames:["Pak RT","Mang Udin","Pak Kades"],bRole:"sesepuh kampung",
+ places:["jalan kampung gelap, lampu jalan berkedip","depan rumah kosong, pagar berderit","gang sempit di antara dua rumah tua","pos ronda, senter dan termos kopi","halaman belakang rumah kosong","depan pos ronda menjelang subuh"],
+ masalah:"suara aneh yang selalu muncul tengah malam",bukti:"jejak basah berhenti tepat di depan pintu",
+ twists:["sumber suaranya ternyata kucing kampung yang terjebak di loteng","yang dikira penampakan adalah bayangan jemuran tertiup angin","suara itu datang dari pipa air tua yang bergetar tiap tekanan naik"],
+ punch:["Yang paling berani ternyata yang paling cepat lari.","Misteri terpecahkan, tapi tidak ada yang berani mengaku takut.","Sejak malam itu pos ronda tidak pernah sepi lagi."]},
+{keys:["kucing","anjing","hewan","burung","ikan","ayam kampung","kambing","sapi","bebek"],
+ aNames:["Sari","Nia","Putri","Dimas"],aRole:"pemilik hewan",bNames:["Pak Dedi","Bu Tini","Raka"],bRole:"tetangga",
+ places:["halaman rumah pagi hari","jalan kampung, pagar dan tanaman tetangga","teras rumah, tempat makan hewan","kebun belakang rumah","warung dekat rumah","halaman rumah saat senja"],
+ masalah:"tingkah hewan peliharaan yang bikin heboh satu rumah",bukti:"jejak kaki kecil mengarah ke tempat yang tidak disangka",
+ twists:["hewan itu ternyata menyembunyikan anaknya di tempat aman","yang dikira hilang ternyata tidur nyenyak di tempat favoritnya","hewan itu pulang membawa teman baru dari kampung sebelah"],
+ punch:["Yang punya rumah kalah pintar dari peliharaannya sendiri.","Satu kampung ikut mencari, yang dicari santai saja.","Sejak itu dia resmi jadi anggota keluarga."]},
+{keys:["cinta","pacar","mantan","nikah","istri","suami","keluarga","anak","ibu","ayah","rindu"],
+ aNames:["Sari","Maya","Putri","Rina"],aRole:"istri",bNames:["Dimas","Raka","Yoga","Fajar"],bRole:"suami",
+ places:["teras rumah pagi hari, dua cangkir teh","jalan kampung menuju pasar","dapur rumah, masakan sederhana di meja","ruang keluarga, foto-foto di dinding","halaman rumah sore hari","teras rumah saat senja"],
+ masalah:"salah paham kecil yang membesar karena gengsi",bukti:"pesan lama di HP yang belum sempat terbaca",
+ twists:["yang dikira marah ternyata sedang menyiapkan kejutan kecil","dua-duanya menunggu minta maaf duluan sejak kemarin","kejutan sederhananya jauh lebih berarti daripada yang dibayangkan"],
+ punch:["Gengsinya yang besar, masalahnya ternyata kecil.","Rumah tangga memang begitu: ributnya sebentar, sayangnya lama.","Tehnya sudah dingin, hatinya yang menghangat."]},
+{keys:["game","roblox","main","hp","handphone","gadget","online","rank","mabar"],
+ aNames:["Erlang","Raka","Dimas","Fajar"],aRole:"pemain",bNames:["Bimo","Galih","Rian"],bRole:"teman mabar",
+ places:["kamar dengan meja belajar dan HP di tangan","teras rumah, teman-teman berkumpul","warung kopi dekat rumah","lapangan kampung sore hari","ruang keluarga, TV menyala di latar","depan rumah saat senja"],
+ masalah:"misi game yang selalu gagal di detik terakhir",bukti:"satu pola gerakan musuh akhirnya terbaca",
+ twists:["kuncinya bukan senjata mahal, melainkan kerja sama tim","yang selama ini dianggap beban ternyata penyelamat tim","strategi paling sederhana justru yang berhasil"],
+ punch:["Rank naik, yang lebih naik lagi teriakannya.","Kalah berkali-kali, menangnya sekali tapi berkesan.","Mabar selesai, persahabatan yang menang."]},
+{keys:["nabi","rasul","sahabat","islam","doa","masjid","hijrah","kebaikan","sedekah","sabar"],
+ aNames:["Yusuf","Bilal","Hasan","Umar kecil"],aRole:"pemuda kampung",bNames:["Pak Haji Rahman","Ustaz Ahmad","Pak Kiai"],bRole:"guru ngaji",
+ places:["halaman masjid kampung pagi hari","jalan setapak menuju masjid","teras masjid, kitab dan sajadah","kebun kurma dan sumur tua (latar kisah)","pasar kampung yang sederhana","halaman masjid saat senja"],
+ masalah:"ujian kesabaran yang datang bertubi-tubi",bukti:"kebaikan kecil yang dilakukan tanpa diketahui orang",
+ twists:["pertolongan datang dari orang yang dulu pernah ditolongnya","yang dianggap musibah ternyata jalan menuju kebaikan yang lebih besar","kesabaran itu berbuah pada saat yang paling tidak disangka"],
+ punch:["Kebaikan tidak pernah salah alamat.","Sabar itu pahit di awal, manis di akhir.","Yang menanam kebaikan akan memanen kebaikan."]},
+{keys:["kampung","desa","tetangga","rt","rw","gotong","sawah","jembatan","sungai","gunung","panen"],
+ aNames:["Mang Ujang","Pak Dedi","Bu Yati"],aRole:"warga kampung",bNames:["Pak RT","Bu Kades","Mang Asep"],bRole:"pengurus kampung",
+ places:["jalan kampung pagi hari, rumah-rumah tampak samping","gang rumah warga, jemuran dan tanaman pagar","lapangan kampung dekat balai warga","jembatan kecil di atas sungai, sawah di kejauhan","warung kampung tempat warga berkumpul","depan balai kampung saat senja"],
+ masalah:"urusan kampung yang membuat warga berkumpul",bukti:"satu warga melihat kejadian sebenarnya dari kejauhan",
+ twists:["solusinya datang dari warga yang paling pendiam","yang dikira masalah besar selesai dengan gotong royong satu sore","ternyata semua ini bermula dari salah dengar pengumuman"],
+ punch:["Kampung kecil, kompaknya yang besar.","Masalah selesai, kopinya yang nambah.","Begitulah kampung: ribut sebentar, rukun selamanya."]},
+{keys:["kota","jakarta","macet","jalan","motor","mobil","kereta","bus","terminal","stasiun"],
+ aNames:["Rian","Dimas","Sinta","Maya"],aRole:"perantau di kota",bNames:["Pak Sopir","Bu Warni","Galih"],bRole:"teman seperjalanan",
+ places:["halte pagi hari, kota baru bangun","jalan kota yang mulai padat","dalam kendaraan, kota bergerak di jendela","trotoar dekat pertokoan","stasiun/terminal yang ramai","jalan kota saat senja, lampu mulai menyala"],
+ masalah:"perjalanan yang tidak berjalan sesuai rencana",bukti:"satu pengumuman mengubah semua rencana",
+ twists:["jalan memutar justru mempertemukan dengan orang yang dicari","yang dikira sial ternyata menyelamatkan dari masalah yang lebih besar","tujuan akhirnya bukan tempatnya, melainkan orangnya"],
+ punch:["Kotanya yang macet, rezekinya yang lancar.","Perjalanan jauh, pelajarannya yang dekat.","Sampai juga — dengan cerita yang tidak terduga."]},
+{keys:["sakit","sehat","dokter","obat","diet","olahraga","tidur","capek","lelah"],
+ aNames:["Bu Rina","Pak Dedi","Sari","Yoga"],aRole:"yang sedang berjuang sehat",bNames:["Dokter Ani","Bu Bidan","Raka"],bRole:"pendamping",
+ places:["teras rumah pagi hari, udara segar","jalan kampung untuk jalan pagi","dapur rumah, makanan sehat di meja","posyandu/puskesmas kampung","halaman rumah sore hari","teras rumah saat senja"],
+ masalah:"kebiasaan kecil yang diam-diam merusak badan",bukti:"hasil pemeriksaan yang membuat semua terdiam",
+ twists:["perubahan kecil yang konsisten mengalahkan obat mahal","yang paling sulit ternyata bukan olahraganya, melainkan tidurnya","dukungan keluarga jadi obat yang paling manjur"],
+ punch:["Sehat itu mahal, sakit jauh lebih mahal.","Badan yang dijaga akan menjaga balik.","Mulai hari ini, bukan Senin depan."]}
+];
+function crGenericTheme(kw){
+  var topik=kw.length?kw.join(" "):"kejadian itu";
+  return {aNames:["Dimas","Raka","Sari","Nia"],aRole:"tokoh utama",bNames:["Bimo","Putri","Fajar","Tania"],bRole:"sahabatnya",
+   places:["jalan kampung pagi hari, deretan warung dan rumah tampak samping","gang rumah warga, pagar dan tanaman di kiri-kanan","warung kopi tempat orang berkumpul","lapangan kampung sore hari","jembatan kecil dekat sawah, langit mulai oranye","depan rumah saat senja, lampu teras menyala"],
+   masalah:"urusan "+topik+" yang tidak berjalan seperti yang dibayangkan",
+   bukti:"satu petunjuk soal "+topik+" muncul di tempat yang tidak disangka",
+   twists:["penyebabnya ternyata hal sepele yang selama ini terlewat","orang yang paling dicurigai justru yang paling membantu","jalan keluarnya sudah ada sejak awal, hanya belum ada yang berani mencoba"],
+   punch:["Yang dicari jauh-jauh, ternyata dekat sekali.","Selesai juga — dengan cara yang tidak disangka siapa pun.","Cerita kecil, pelajarannya yang besar."]};
+}
+function crDetectTheme(title,kw){
+  var low=" "+title.toLowerCase()+" ";
+  for(var i=0;i<CR_THEMES.length;i++){
+    var t=CR_THEMES[i];
+    for(var j=0;j<t.keys.length;j++){if(low.indexOf(t.keys[j])>=0)return t}
+  }
+  return crGenericTheme(kw);
+}
+function crStyleTreatment(style){
+  var n=style[0],c=style[1];
+  if(n==="Animasi Cerita Dialog 2D")return "Karakter orisinal berjalan tampak samping (kaki melangkah menapak, tangan berayun, badan naik-turun halus), mulut bergerak saat bicara, ekspresi berubah mengikuti emosi, latar detail bergeser di belakang tokoh.";
+  if(n==="Animasi Cerita Sinematik 16:9")return "Layar lebar 16:9 lukisan digital semi-realistis: karakter remaja ramping berjalan pose demi pose (lembar pose jalan 8 pose, kaki menapak bergantian, lengan berayun), desain karakter terkunci konsisten, pose mulut tertutup–terbuka kecil–terbuka lebar mengikuti irama bicara. Latar kampung tampak samping berganti lokasi tiap adegan, orang lebih kecil dari rumah/warung, melangkah ke kanan dan latar bergeser ke kiri sekecepatan langkah. Kamera lebar–sedang–dekat mengikuti alur, suara berbeda tiap karakter, subtitle putih kecil tanpa label nama. Batas jujurnya: gerakan pose demi pose belum sehalus animasi gambar tangan.";
+  if(n==="Karakter Blok 3D Dialog")return "Karakter blok 3D berkepala besar berdialog, label nama berwarna di atas subtitle, kamera berganti sudut mengikuti yang bicara, latar detail dengan cahaya sore hangat.";
+  if(c==="Kartun & Cerita"||c==="Tradisional")return "Karakter konsisten desainnya dari awal sampai akhir, bergerak sungguhan (bukan gambar diam digeser kamera), mulut bergerak saat bicara, latar berganti mengikuti alur.";
+  if(c==="Peta & Dunia")return "Wilayah/lokasi ditunjukkan jelas, kamera bergerak masuk dan berpindah antar titik lokasi mengikuti cerita, penanda dan label muncul bertahap.";
+  if(c==="Motion & Data")return "Kartu angka besar, ikon, dan teks kunci bergerak mengikuti voice over; angka dan perbandingan tampil jelas terbaca di HP.";
+  if(c==="Teknik & 3D")return "Bagian-bagian penting diberi label dan ditunjuk satu-satu mengikuti penjelasan, garis dan ukuran tampil presisi.";
+  if(c==="Layar & Musik")return "Tampilan layar/gelombang suara bergerak mengikuti isi cerita, teks tampil besar dan terbaca, irama visual mengikuti suara.";
+  if(c==="Cahaya & Suasana")return "Cahaya dan warna latar berubah mengikuti emosi tiap adegan, gerakan halus dan sinematik.";
+  return "Tekstur dan rasa visual gaya ini konsisten di semua adegan, latar dan komposisi berganti mengikuti alur cerita.";
+}
+function crIsDialog(style){
+  return style[1]==="Kartun & Cerita"||style[1]==="Tradisional"||/Chat|Berita|Dialog/.test(style[0]);
+}
+function crBuildStory(title,style,dur,mode,variation){
+  crSeedState=crHash(title.toLowerCase()+"|"+style[0]+"|"+dur+"|"+variation);
+  var kw=crKeywords(title);
+  var theme=crDetectTheme(title,kw);
+  var inti=title.trim().replace(/[!?.\s]+$/,"");
+  var A=crPick(theme.aNames),B=crPick(theme.bNames);
+  if(B===A)B=theme.bNames[(theme.bNames.indexOf(B)+1)%theme.bNames.length];
+  var twist=crPick(theme.twists),punch=crPick(theme.punch);
+  var dialog=crIsDialog(style);
+  var spA=dialog?A:"Voice over",spB=dialog?B:"Voice over";
+  var places=theme.places.slice();
+  var tengah=crShuffle(places.slice(1,5));
+  places=[places[0]].concat(tengah,[places[5]]);
+  var cameras=crShuffle([
+    "Kamera menyamping mengikuti tokoh bergerak, latar bergeser searah langkah",
+    "Shot lebar memperlihatkan seluruh tempat, tokoh terlihat wajar dibanding bangunan",
+    "Kamera mendekat perlahan ke tokoh yang sedang bicara",
+    "Kamera bergeser dari latar ke tokoh, membuka tempat baru",
+    "Sudut rendah dari dekat benda penting, lalu naik memperlihatkan tokoh",
+    "Kamera menjauh perlahan (zoom out) untuk punchline dan reaksi tokoh"
+  ]);
+  var hookLines=[
+    "Lho… "+inti.charAt(0).toLowerCase()+inti.slice(1)+"? Ini nggak masuk akal!",
+    "Sebentar. "+inti+" — kok bisa begitu?",
+    "Kamu dengar sendiri kan? "+inti+". Ada yang nggak beres ini.",
+    "Dengar ya: "+inti+". Dan ini baru permulaan."
+  ];
+  var beats=[
+    {place:places[0],speaker:spA,
+     action:A+" ("+theme.aRole+") membuka cerita di "+places[0]+". Masalahnya langsung terlihat: "+theme.masalah+".",
+     line:crPick(hookLines)},
+    {place:places[1],speaker:spB,
+     action:B+" ("+theme.bRole+") datang dan awalnya tidak percaya. Keduanya berjalan berpindah tempat sambil memperdebatkan penyebabnya.",
+     line:crPick([
+       "Ah, masa sih? Paling kamu salah lihat. Coba kita cek bareng-bareng.",
+       "Tenang dulu. Biasanya yang begini penyebabnya sepele.",
+       "Aku juga awalnya nggak percaya. Tapi tunggu sampai kamu lihat buktinya.",
+       "Jangan panik. Kita urut dari awal, pelan-pelan."])},
+    {place:places[2],speaker:spA,
+     action:"Bukti baru ditemukan: "+theme.bukti+". "+A+" makin yakin ada sesuatu yang selama ini terlewat, dan suasana mulai tegang.",
+     line:crPick([
+       "Nah, lihat ini! Kalau bukan karena itu, terus karena apa?",
+       "Tuh kan. Buktinya jelas. Berarti selama ini kita salah sangka.",
+       "Sebentar… ini petunjuknya. Berarti jawabannya dekat sekali.",
+       "Kamu lihat sendiri kan? Ini bukan kebetulan."])},
+    {place:places[3],speaker:spB,
+     action:"Titik baliknya terungkap: ternyata "+twist+". "+B+" yang menemukan jawabannya, "+A+" terdiam kaget.",
+     line:crPick([
+       "Ketemu! Ternyata "+twist+".",
+       "Pantas saja… ternyata "+twist+".",
+       "Sudah kuduga ada yang terlewat. Ternyata "+twist+".",
+       "Ini dia jawabannya: "+twist+"."])},
+    {place:places[4],speaker:spA,
+     action:"Reaksi dan punchline: "+A+" bereaksi kaget lalu tertawa, "+B+" ikut menimpali. Masalah "+theme.masalah+" akhirnya selesai dengan cara yang tidak disangka.",
+     line:crPick([
+       "Ya ampun… jadi selama ini cuma gara-gara itu?!",
+       "Aku sudah mikir yang jauh-jauh, ternyata jawabannya di depan mata.",
+       "Untung ketahuan sekarang. Coba kalau dibiarkan, bisa lebih heboh.",
+       "Oke, aku kalah. Kali ini kamu yang benar."])},
+    {place:places[5],speaker:spB,
+     action:"Penutup hangat di "+places[5]+". "+punch+" Cerita ditutup pertanyaan untuk penonton supaya ikut berkomentar.",
+     line:crPick([
+       "Kalau kamu yang mengalami, bakal curiga ke siapa dulu? Tulis di komentar ya!",
+       "Pernah mengalami yang mirip? Ceritakan di komentar!",
+       "Menurutmu, siapa yang paling kaget di cerita ini? Komentar di bawah ya!",
+       "Besok kita lanjut cerita berikutnya. Jangan sampai ketinggalan!"])}
+  ];
+  var count=dur==="7 detik"?4:(dur==="1 menit"?6:5);
+  var idx=count===4?[0,1,3,5]:(count===6?[0,1,2,3,4,5]:[0,1,2,3,5]);
+  var treatment=crStyleTreatment(style);
+  var isWide=style[0]==="Animasi Cerita Sinematik 16:9";
+  var fmt=isWide?"16:9 layar lebar (YouTube)":"9:16";
+  var scenes=idx.map(function(bi,n){
+    var b=beats[bi];
+    var cam=cameras[n];
+    var prompt="Adegan "+(n+1)+" dari "+count+" (video "+dur+", format "+fmt+", 30 FPS) — gaya "+style[0]+".\n"+
+      "Latar: "+b.place+". Latar ini berbeda dari adegan lain dan mengikuti alur; tokoh digambar lebih kecil dan wajar dibanding rumah/bangunan di latarnya.\n"+
+      "Kejadian: "+b.action+"\n"+
+      (dialog?"Dialog":"Voice over")+" ("+b.speaker+"): \""+b.line+"\"\n"+
+      "Kamera: "+cam+".\n"+
+      "Visual: "+treatment+"\n"+
+      (isWide?"Subtitle putih kecil di bawah tanpa label nama.":"Subtitle bahasa Indonesia rapi di bawah"+(dialog?", label nama berwarna untuk yang bicara":"")+".")+" Dirender program TANPA generator video AI — kuota video tidak terpakai.";
+    return {place:b.place,action:b.action,speaker:b.speaker,line:b.line,camera:cam,prompt:prompt};
+  });
+  var idea="Cerita dibuka saat "+A+" ("+theme.aRole+") menghadapi "+theme.masalah+" — persis seperti judulnya: “"+inti+"”. "+
+    B+" ("+theme.bRole+") awalnya meremehkan, sampai bukti baru muncul: "+theme.bukti+". "+
+    "Ternyata "+twist+". Ditutup punchline dan pertanyaan penonton. "+
+    punch+" Dibawakan gaya "+style[0]+" selama "+dur+", latarnya berganti di tiap adegan mengikuti perjalanan tokohnya.";
+  var kwTop=kw.length?kw[0]:"cerita ini";
+  var altPool=[
+    "Kenapa "+inti+"? Ternyata Ini Penyebabnya!",
+    inti+": Yang Terjadi Setelahnya Bikin Kaget",
+    "Awalnya Diremehkan, "+inti+" Malah Jadi Heboh",
+    "Jangan Sampai Terjadi Padamu: "+inti,
+    "Misteri "+kwTop.charAt(0).toUpperCase()+kwTop.slice(1)+" yang Akhirnya Terpecahkan",
+    inti+" — Endingnya Nggak Disangka!"
+  ];
+  var alt=crShuffle(altPool).slice(0,4);
+  var fullPrompt="Buatkan video gaya "+style[0]+" berjudul \""+inti+"\" (durasi "+dur+", format "+(isWide?"16:9 layar lebar YouTube":"9:16 Shorts/Reels/TikTok")+", 30 FPS).\n\n"+
+    "IDE CERITA:\n"+idea+"\n\n"+
+    "GAYA VISUAL: "+style[3]+"\n"+treatment+"\n\n"+
+    "ALUR ADEGAN SIAP GENERATE:\n\n"+scenes.map(function(s){return s.prompt}).join("\n\n")+"\n\n"+
+    "ATURAN PRODUKSI:\n"+
+    "- Hook kuat di 3 detik pertama, langsung ke masalahnya.\n"+
+    (dialog?"- Dialog langsung antar karakter bahasa Indonesia natural, suara tiap tokoh berbeda dan sesuai karakternya (perempuan bersuara perempuan, laki-laki bersuara laki-laki), mulut bergerak saat bicara.\n":"- Voice over bahasa Indonesia yang halus, subtitle karaoke kata per kata.\n")+
+    "- Background/latar berganti-ganti mengikuti alur di tiap adegan, tidak diam dan tidak sama persis antar video; tokoh lebih kecil dan wajar dibanding rumah/bangunan di latar.\n"+
+    "- Kamera berbeda di tiap adegan mengikuti cerita, bukan gerakan yang sama diulang.\n"+
+    "- Setiap video berbeda nyata: cerita, lokasi, adegan, dialog, dan punchline tidak boleh sama dengan video sebelumnya.\n"+
+    "- Dirender dengan program (animasi/grafis) TANPA generator video AI — kuota video tidak terpakai. Bila dibuat versi AI-nya sendiri (Gemini/Flow), itu memakai kuota akun pembuatnya.\n"+
+    "- Tutup dengan pertanyaan untuk memancing komentar.\n\n"+
+    "— Dibuat dari judul di Perpustakaan Skill GE Creator (53 gaya dasar + gaya gabungan)";
+  return {title:inti,style:style,dur:dur,mode:mode,idea:idea,alt:alt,scenes:scenes,fullPrompt:fullPrompt,dialog:dialog,A:A,B:B};
+}
+var CR_EXAMPLES={
+ "Kartun & Cerita":["Rumah Kosong Sebulan, Tagihan Air Malah Naik!","Warung Sepi Tapi Antreannya Panjang","HP Hilang di Kantin Sekolah"],
+ "Peta & Dunia":["Negara Kecil yang Menguasai Perdagangan Dunia","Kampung di Atas Awan yang Jarang Diketahui","Kenapa Peta Dunia Selama Ini Menipu Kita?"],
+ "Motion & Data":["Gaji Naik Tapi Uang Tetap Habis, Kenapa?","5 Angka yang Menentukan Usaha Kecil Bertahan","Harga Naik Terus, Siapa yang Paling Untung?"],
+ "Teknik & 3D":["Kenapa Meteran Air Berputar Padahal Keran Ditutup?","Cara Kerja Pompa Air dari Mata Air ke Rumah","Jembatan Kecil yang Menahan Beban Berton-ton"],
+ "Seni & Tekstur":["Dongeng Kancil dan Sungai yang Mengering","Puisi Senja di Kampung Halaman","Kisah Anak yang Melukis Langit"],
+ "Layar & Musik":["Chat Terakhir Sebelum HP-nya Mati","Lagu Lawas yang Tiba-tiba Viral Lagi","Pesan Suara dari Nomor Tak Dikenal"],
+ "Cahaya & Suasana":["Kota yang Tidak Pernah Tidur","Lampu Terakhir di Ujung Gang","Malam Pertama di Kota Baru"],
+ "Tradisional":["Sisindiran tentang Tetangga yang Pelit","Wayang dan Raksasa Penjaga Sungai","Petuah Lama untuk Anak Zaman Sekarang"],
+ "Gaya Gabungan":["Rumah Kosong Sebulan, Tagihan Air Malah Naik!","Warung Sepi Tapi Antreannya Panjang","Negara Kecil yang Menguasai Perdagangan Dunia"]
+};
+function openCreator(s,hueIdx,isCombo){
+  creator.style=s;creator.hueIdx=hueIdx;creator.isCombo=!!isCombo;creator.variation=0;
+  crStopPreview();
+  $("crStyleBadge").textContent=s[0];
+  var wideStyle=s[0]==="Animasi Cerita Sinematik 16:9";
+  $("pvStage").classList.toggle("wide",wideStyle);
+  $("pvWrap").classList.toggle("wide",wideStyle);
+  $("crStoryboard").classList.toggle("wide",wideStyle);
+  $("crStyleDesc").textContent="Gaya "+s[0]+" — "+s[3].split(". ")[0]+". Cocok untuk: "+s[4]+".";
+  var ex=CR_EXAMPLES[s[1]]||CR_EXAMPLES["Kartun & Cerita"];
+  $("crExamples").innerHTML='<span style="color:var(--muted2);font-size:13px;font-weight:600;padding:8px 0">Contoh judul:</span>'+ex.map(function(t){return '<button type="button" data-cr-example="'+esc(t)+'">'+esc(t)+"</button>"}).join("");
+  $("crResult").hidden=true;creator.result=null;
+  $("creatorOverlay").classList.add("open");
+  document.body.style.overflow="hidden";
+  $("creatorOverlay").scrollTop=0;
+  if(window.innerWidth>700)setTimeout(function(){$("crTitle").focus()},60);
+}
+function closeCreator(){
+  crStopPreview();
+  $("creatorOverlay").classList.remove("open");
+  if(!$("overlay").classList.contains("open"))document.body.style.overflow="";
+}
+$("crClose").addEventListener("click",closeCreator);
+$("creatorOverlay").addEventListener("click",function(e){if(e.target===this)closeCreator()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("creatorOverlay").classList.contains("open"))closeCreator()});
+$("crExamples").addEventListener("click",function(e){
+  var b=e.target.closest("[data-cr-example]");if(!b)return;
+  $("crTitle").value=b.getAttribute("data-cr-example");creator.variation=0;crGenerateStory(true);
+});
+$("crDurRow").addEventListener("click",function(e){
+  var b=e.target.closest("[data-crdur]");if(!b)return;
+  creator.dur=b.getAttribute("data-crdur");
+  Array.prototype.forEach.call(this.children,function(ch){ch.classList.toggle("on",ch===b)});
+  if(creator.result)crGenerateStory(false);
+});
+$("crModeRow").addEventListener("click",function(e){
+  var b=e.target.closest("[data-crmode]");if(!b)return;
+  creator.mode=b.getAttribute("data-crmode");
+  Array.prototype.forEach.call(this.children,function(ch){ch.classList.toggle("on",ch===b)});
+  if(creator.result)crGenerateStory(false);
+});
+$("crGenerate").addEventListener("click",function(){creator.variation=0;crGenerateStory(true)});
+$("crShuffle").addEventListener("click",function(){creator.variation++;crGenerateStory(true)});
+$("crEditTitle").addEventListener("click",function(){
+  crStopPreview();$("creatorOverlay").scrollTo({top:0,behavior:"smooth"});
+  setTimeout(function(){$("crTitle").focus();$("crTitle").select()},350);
+});
+$("crTitle").addEventListener("keydown",function(e){if(e.key==="Enter"){creator.variation=0;crGenerateStory(true)}});
+$("featuredCreate").addEventListener("click",function(){openCreator(STYLES[51],51,false)});
+$("featured53Create").addEventListener("click",function(){openCreator(STYLES[52],52,false)});
+$("featured51Create").addEventListener("click",function(){openCreator(STYLES[50],50,false)});
+$("featured51Detail").addEventListener("click",function(){openModal(STYLES[50],50)});
+$("mCreate").addEventListener("click",function(){if(current)openCreator(current.s,current.hueIdx,current.isCombo)});
+
+function crGenerateStory(scroll){
+  var title=$("crTitle").value.trim();
+  if(title.length<4){toast("Tulis judulnya dulu ya, minimal beberapa kata ✍️");$("crTitle").focus();return}
+  crStopPreview();
+  var r=crBuildStory(title,creator.style,creator.dur,creator.mode,creator.variation);
+  creator.result=r;creator.sceneIdx=0;creator.elapsed=0;
+  $("crIdea").innerHTML="<b>“"+esc(r.title)+"”</b> · gaya "+esc(r.style[0])+" · "+esc(r.dur)+"<br>"+esc(r.idea);
+  $("crAlt").innerHTML=r.alt.map(function(t){return '<button type="button" data-cr-alt="'+esc(t)+'">'+esc(t)+"<small>Klik untuk pakai judul ini</small></button>"}).join("");
+  $("crSceneMeta").textContent="· "+r.scenes.length+" adegan · latar berbeda tiap adegan"+(creator.variation?" · variasi ke-"+(creator.variation+1):"");
+  $("crScenes").innerHTML=r.scenes.map(function(s,n){
+    return '<div class="cr-scene"><div class="cr-scene-head"><span class="cr-scene-num">Adegan '+(n+1)+'</span><span class="cr-scene-place">📍 '+esc(s.place)+'</span><span class="cr-scene-cam">🎥 '+esc(s.camera)+"</span></div>"+
+      "<p>"+esc(s.action)+"</p>"+
+      (r.mode!=="ide"?'<div class="cr-line"><b>'+esc(s.speaker)+':</b> “'+esc(s.line)+'”</div>':"")+
+      (r.mode==="siap"?'<div class="cr-prompt">'+esc(s.prompt)+"</div>":"")+
+      "</div>";
+  }).join("");
+  var poster=r.style[6]||"";
+  $("crStoryboard").innerHTML=r.scenes.map(function(s,n){
+    var thumb=poster
+      ? '<img src="'+poster+'" alt="Storyboard adegan '+(n+1)+' gaya '+esc(r.style[0])+'" style="filter:hue-rotate('+(n*14-20)+'deg) saturate('+(1+n*0.06)+');transform:scale('+(1.3+n*0.04)+') translateY('+(-8-n*1.2)+'%)">'
+      : '<div class="sb-fallback" style="background:'+tileSVG((HUES[creator.hueIdx]+n*22)%360,PATTERNS[(creator.hueIdx+n)%PATTERNS.length]).bg+'">'+esc(r.style[0])+"</div>";
+    return '<button type="button" class="sb-card" data-cr-scene="'+n+'" aria-label="Lihat adegan '+(n+1)+' di preview"><div class="sb-thumb">'+thumb+
+      '<span class="sb-num">Adegan '+(n+1)+'</span><span class="sb-sub">'+esc(r.mode==="ide"?s.place:s.line)+"</span></div>"+
+      '<div class="sb-body"><b>📍 '+esc(s.place)+"</b><span>🎥 "+esc(s.camera)+"</span></div></button>";
+  }).join("");
+  var waText="Halo GE Creator (Zafhran Mirza Digital), saya mau Generate Jadi Video dari judul.\n\n"+
+    "Gaya: "+r.style[0]+"\nJudul: "+r.title+"\nDurasi: "+r.dur+"\nHasil dipilih: "+(r.mode==="ide"?"Ide Cerita saja":(r.mode==="naskah"?"Cerita + Naskah Dialog":"Siap Generate"))+"\n\n"+
+    "Ide cerita:\n"+r.idea+"\n\nAdegan hasil preview:\n"+
+    r.scenes.map(function(s,n){return (n+1)+". ["+s.place+"] "+s.speaker+": \""+s.line+"\" (Kamera: "+s.camera+")"}).join("\n")+
+    "\n\nSaya sudah lihat preview storyboard-nya di katalog. Tolong direnderkan jadi video (MP4 siap upload). Terima kasih.";
+  $("crWa").href="https://wa.me/6285175425058?text="+encodeURIComponent(waText);
+  $("crResult").hidden=false;
+  crSetScene(0);
+  if(scroll)setTimeout(function(){$("crResult").scrollIntoView({behavior:"smooth",block:"start"})},60);
+}
+$("crAlt").addEventListener("click",function(e){
+  var b=e.target.closest("[data-cr-alt]");if(!b)return;
+  $("crTitle").value=b.getAttribute("data-cr-alt");creator.variation=0;crGenerateStory(true);
+});
+$("crStoryboard").addEventListener("click",function(e){
+  var b=e.target.closest("[data-cr-scene]");if(!b)return;
+  crStopPreview();creator.elapsed=0;crSetScene(+b.getAttribute("data-cr-scene"));
+});
+$("crCopyPrompt").addEventListener("click",function(){
+  if(creator.result)copyText(creator.result.fullPrompt,"Prompt siap generate tersalin ✓");
+});
+
+// ----- preview player -----
+var CR_SCENE_MS=2400;
+function crSetScene(n){
+  var r=creator.result;if(!r)return;
+  creator.sceneIdx=Math.max(0,Math.min(n,r.scenes.length-1));
+  var s=r.scenes[creator.sceneIdx],poster=r.style[6]||"";
+  var img=$("pvImg"),fb=$("pvFallback");
+  if(poster){
+    img.src=poster;img.hidden=false;fb.hidden=true;
+    img.style.filter="hue-rotate("+(creator.sceneIdx*14-20)+"deg) saturate("+(1+creator.sceneIdx*0.06)+")";
+    img.style.transform=(r.style[0]==="Animasi Cerita Sinematik 16:9")
+      ? "scale("+(1.03+creator.sceneIdx*0.03)+") translateX("+(-1.5+creator.sceneIdx*0.7)+"%)"
+      : "scale("+(1.34+creator.sceneIdx*0.04)+") translateY("+(-8-creator.sceneIdx*1.2)+"%)";
+  }else{
+    img.hidden=true;img.removeAttribute("src");fb.hidden=false;
+    fb.style.background=tileSVG((HUES[creator.hueIdx]+creator.sceneIdx*22)%360,PATTERNS[(creator.hueIdx+creator.sceneIdx)%PATTERNS.length]).bg;
+    fb.textContent=r.style[0];
+  }
+  $("pvStyle").textContent=r.style[0];
+  $("pvCount").textContent="Adegan "+(creator.sceneIdx+1)+"/"+r.scenes.length;
+  $("pvPlace").textContent="📍 "+s.place;
+  $("pvName").textContent=r.mode==="ide"?"Storyboard":s.speaker;
+  $("pvLine").textContent=r.mode==="ide"?s.action:s.line;
+  $("pvProgress").innerHTML=r.scenes.map(function(_,i){
+    var w=i<creator.sceneIdx?100:(i===creator.sceneIdx?Math.min(100,creator.elapsed/CR_SCENE_MS*100):0);
+    return "<i><b style=\"width:"+w+"%\"></b></i>";
+  }).join("");
+  Array.prototype.forEach.call($("crStoryboard").children,function(card,i){card.classList.toggle("on",i===creator.sceneIdx)});
+}
+function crStopPreview(){
+  if(creator.timer)clearInterval(creator.timer);
+  creator.timer=null;creator.playing=false;
+  var b=$("pvPlay");if(b)b.textContent="▶ Putar Preview";
+}
+function crPlayPreview(){
+  var r=creator.result;if(!r)return;
+  if(creator.playing){crStopPreview();return}
+  if(creator.sceneIdx>=r.scenes.length-1&&creator.elapsed>=CR_SCENE_MS){creator.elapsed=0;crSetScene(0)}
+  creator.playing=true;$("pvPlay").textContent="⏸ Jeda Preview";
+  creator.timer=setInterval(function(){
+    creator.elapsed+=50;
+    if(creator.elapsed>=CR_SCENE_MS){
+      if(creator.sceneIdx>=creator.result.scenes.length-1){
+        creator.elapsed=CR_SCENE_MS;crSetScene(creator.sceneIdx);crStopPreview();
+        $("pvPlay").textContent="↻ Putar Lagi";return;
+      }
+      creator.elapsed=0;crSetScene(creator.sceneIdx+1);
+    }else{
+      var bars=$("pvProgress").children;
+      if(bars[creator.sceneIdx])bars[creator.sceneIdx].firstChild.style.width=Math.min(100,creator.elapsed/CR_SCENE_MS*100)+"%";
+    }
+  },50);
+}
+$("pvPlay").addEventListener("click",crPlayPreview);
+$("pvPrev").addEventListener("click",function(){crStopPreview();creator.elapsed=0;crSetScene(creator.sceneIdx-1)});
+$("pvNext").addEventListener("click",function(){crStopPreview();creator.elapsed=0;crSetScene(creator.sceneIdx+1)});
+render();
+updateBuilder();
+</script>
+<script>
+(function(){
+  setTimeout(function(){
+    var g=document.getElementById("grid"),c=document.getElementById("comboGrid");
+    if(g)g.classList.remove("enter");if(c)c.classList.remove("enter");
+  },1400);
+  if(!("IntersectionObserver" in window))return;
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var els=document.querySelectorAll(".compare-box,.featured,.pack,.step,.builder,.pro-box,.sec-head");
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}
+    });
+  },{rootMargin:"0px 0px -6% 0px",threshold:.05});
+  els.forEach(function(el){el.classList.add("reveal");io.observe(el)});
+})();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(function(){if(!navigator.serviceWorker.controller&&!sessionStorage.getItem('swr')){sessionStorage.setItem('swr','1');location.reload();}}).catch(function(){});}</script></body>
+</html>
