@@ -248,6 +248,14 @@ section.block{padding:34px 0 12px;scroll-margin-top:150px}
 .pack .pack-cta:hover{border-color:var(--gold);color:var(--gold2)}
 .pack.hot .pack-cta{background:linear-gradient(140deg,#2ee06f,#16a34a);border-color:transparent;color:#04160a;box-shadow:0 12px 28px rgba(34,197,94,.30)}
 .pack.hot .pack-cta:hover{color:#04160a;filter:brightness(1.06)}
+.pack .tiers{display:grid;gap:0;margin:0 0 6px}
+.pack .tier{padding:16px 0;border-top:1px solid var(--line)}
+.pack .tier:first-child{padding-top:2px;border-top:0}
+.pack .tier-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.pack .tier-jatah{font-weight:800;font-size:16px;color:var(--text)}
+.pack .tier-price{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--gold2)}
+.pack .tier-price small{font-size:13.5px;font-weight:600;letter-spacing:0;color:var(--muted)}
+.pack .tier p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.55}
 .pack-note{color:var(--muted);font-size:14px;line-height:1.75;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px 19px}
 .pack-note b{color:var(--gold2)}
 
@@ -612,15 +620,34 @@ footer .developer-credit{margin-top:14px;color:var(--gold2)}
         </div>
         <div class="pack hot">
           <span class="pack-tag">Langganan</span>
-          <h3>2 Video per Hari, Kualitas Penuh</h3>
-          <p class="for">Untuk yang mau video jadi tiap hari tanpa render sendiri.</p>
-          <p class="pack-price">Rp49.000 <small>/ bulan</small></p>
-          <ul>
-            <li><b>2 video per hari</b> selama masa langganan</li>
-            <li><b>Kualitas penuh</b> seperti contoh di katalog, dirender GE Creator</li>
-            <li>Harga tetap <b>Rp49.000 per bulan</b></li>
-          </ul>
-          <a class="pack-cta" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20langganan%20Rp49.000%20per%20bulan%202%20video%20per%20hari." target="_blank" rel="noopener">Langganan via WhatsApp</a>
+          <h3>Video Jadi Tiap Hari, Kualitas Penuh</h3>
+          <p class="for">Untuk yang mau video jadi tiap hari tanpa render sendiri. Semua pilihan <b>kualitas penuh</b> seperti contoh di katalog, dirender GE Creator selama masa langganan — tinggal pilih jatahnya.</p>
+          <div class="tiers">
+            <div class="tier">
+              <div class="tier-head">
+                <span class="tier-jatah">2 video per hari</span>
+                <span class="tier-price">Rp49.000 <small>/ bulan</small></span>
+              </div>
+              <p>Jatah 2 video per hari, kualitas penuh dirender GE Creator.</p>
+              <a class="pack-cta" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20langganan%20Rp49.000%20per%20bulan%2C%20jatah%202%20video%20per%20hari%20kualitas%20penuh%20dirender%20GE%20Creator." target="_blank" rel="noopener">Langganan 2 Video/Hari via WhatsApp</a>
+            </div>
+            <div class="tier">
+              <div class="tier-head">
+                <span class="tier-jatah">3 video per hari</span>
+                <span class="tier-price">Rp69.000 <small>/ bulan</small></span>
+              </div>
+              <p>Jatah 3 video per hari, kualitas penuh dirender GE Creator.</p>
+              <a class="pack-cta" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20langganan%20Rp69.000%20per%20bulan%2C%20jatah%203%20video%20per%20hari%20kualitas%20penuh%20dirender%20GE%20Creator." target="_blank" rel="noopener">Langganan 3 Video/Hari via WhatsApp</a>
+            </div>
+            <div class="tier">
+              <div class="tier-head">
+                <span class="tier-jatah">5 video per hari</span>
+                <span class="tier-price">Rp99.000 <small>/ bulan</small></span>
+              </div>
+              <p>Jatah 5 video per hari, kualitas penuh dirender GE Creator.</p>
+              <a class="pack-cta" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20langganan%20Rp99.000%20per%20bulan%2C%20jatah%205%20video%20per%20hari%20kualitas%20penuh%20dirender%20GE%20Creator." target="_blank" rel="noopener">Langganan 5 Video/Hari via WhatsApp</a>
+            </div>
+          </div>
         </div>
         <div class="pack">
           <span class="pack-tag">Skill Pro</span>
@@ -648,7 +675,7 @@ footer .developer-credit{margin-top:14px;color:var(--gold2)}
           <a class="pack-cta" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20pesan%20Skill%20Pro%20%2B%20Render%20Video%20Jadi.%20Gaya%20yang%20saya%20mau%3A%20...%20Topik%20videonya%3A%20..." target="_blank" rel="noopener">Pesan Skill + Video Jadi</a>
         </div>
       </div>
-      <p class="pack-note"><b>Harga langganan tetap Rp49.000 per bulan</b> untuk 2 video per hari kualitas penuh yang dirender GE Creator. Harga paket lain menyesuaikan gaya, durasi, dan jumlah video — tanya dulu via WhatsApp, tidak ada kewajiban pesan. Contoh hasil gayanya juga bisa diminta lewat WhatsApp sebelum memutuskan. <b>Catatan jujur soal kuota:</b> kalau kamu memakai file skill sendiri di Gemini/Flow untuk membuat versi AI yang lebih halus, itu memakai kuota akunmu sendiri. Kalau kami yang renderkan, kuota video tidak terpakai sama sekali.</p>
+      <p class="pack-note"><b>Harga langganan tetap: Rp49.000 per bulan</b> untuk 2 video per hari, <b>Rp69.000 per bulan</b> untuk 3 video per hari, dan <b>Rp99.000 per bulan</b> untuk 5 video per hari — semuanya kualitas penuh yang dirender GE Creator. Harga paket lain menyesuaikan gaya, durasi, dan jumlah video — tanya dulu via WhatsApp, tidak ada kewajiban pesan. Contoh hasil gayanya juga bisa diminta lewat WhatsApp sebelum memutuskan. <b>Catatan jujur soal kuota:</b> kalau kamu memakai file skill sendiri di Gemini/Flow untuk membuat versi AI yang lebih halus, itu memakai kuota akunmu sendiri. Kalau kami yang renderkan, kuota video tidak terpakai sama sekali.</p>
     </div>
   </section>
 
