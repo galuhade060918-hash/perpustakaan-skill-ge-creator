@@ -229,7 +229,7 @@ section.block{padding:34px 0 12px;scroll-margin-top:150px}
 .math-note b{color:var(--gold2)}
 
 /* packages */
-.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
 @media(max-width:860px){.packs{grid-template-columns:minmax(0,1fr)}}
 .pack{background:linear-gradient(170deg,var(--card2),var(--card) 60%);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;min-width:0;box-shadow:0 12px 32px rgba(0,0,0,.38);transition:transform .3s,border-color .3s}
 .pack:hover{transform:translateY(-4px);border-color:rgba(217,169,63,.5)}
@@ -238,6 +238,8 @@ section.block{padding:34px 0 12px;scroll-margin-top:150px}
 .pack.hot .pack-tag{background:linear-gradient(140deg,var(--gold2),var(--gold));border-color:transparent;color:#221603}
 .pack h3{margin:0 0 7px;font-size:21px;line-height:1.3;letter-spacing:-.01em}
 .pack .for{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 17px}
+.pack-price{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--gold2);margin:0 0 17px}
+.pack-price small{font-size:15px;font-weight:600;letter-spacing:0;color:var(--muted)}
 .pack ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:11px;color:#e0d3b4;font-size:14.5px;line-height:1.6;flex:1}
 .pack li{display:block;position:relative;padding-left:24px;min-width:0;overflow-wrap:break-word}
 .pack li::before{content:"¹3";color:var(--gold);font-weight:800;position:absolute;left:0;top:0}
@@ -591,7 +593,7 @@ footer .developer-credit{margin-top:14px;color:var(--gold2)}
       <div class="sec-head">
         <div>
           <h2>Beli Skill-nya, Sekalian Video Jadinya</h2>
-          <p>Tiga pilihan, dari coba gratis sampai terima beres. Yang membedakan GE Creator: penjualan tidak berhenti di prompt — ada jasa rendernya, jadi kamu terima video yang benar-benar jadi.</p>
+          <p>Empat pilihan, dari coba gratis dan langganan sampai terima beres. Yang membedakan GE Creator: penjualan tidak berhenti di prompt — ada jasa rendernya, jadi kamu terima video yang benar-benar jadi.</p>
         </div>
       </div>
       <div class="packs">
@@ -607,6 +609,18 @@ footer .developer-credit{margin-top:14px;color:var(--gold2)}
             <li>Render sendiri pakai AI / program pilihanmu</li>
           </ul>
           <a class="pack-cta" href="#skill">Lihat 10 Gaya Gratis</a>
+        </div>
+        <div class="pack hot">
+          <span class="pack-tag">Langganan</span>
+          <h3>2 Video per Hari, Kualitas Penuh</h3>
+          <p class="for">Untuk yang mau video jadi tiap hari tanpa render sendiri.</p>
+          <p class="pack-price">Rp49.000 <small>/ bulan</small></p>
+          <ul>
+            <li><b>2 video per hari</b> selama masa langganan</li>
+            <li><b>Kualitas penuh</b> seperti contoh di katalog, dirender GE Creator</li>
+            <li>Harga tetap <b>Rp49.000 per bulan</b></li>
+          </ul>
+          <a class="pack-cta" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20langganan%20Rp49.000%20per%20bulan%202%20video%20per%20hari." target="_blank" rel="noopener">Langganan via WhatsApp</a>
         </div>
         <div class="pack">
           <span class="pack-tag">Skill Pro</span>
@@ -634,7 +648,7 @@ footer .developer-credit{margin-top:14px;color:var(--gold2)}
           <a class="pack-cta" href="https://wa.me/6285175425058?text=Halo%20GE%20Creator%2C%20saya%20mau%20pesan%20Skill%20Pro%20%2B%20Render%20Video%20Jadi.%20Gaya%20yang%20saya%20mau%3A%20...%20Topik%20videonya%3A%20..." target="_blank" rel="noopener">Pesan Skill + Video Jadi</a>
         </div>
       </div>
-      <p class="pack-note"><b>Harga</b> menyesuaikan gaya, durasi, dan jumlah video — tanya dulu via WhatsApp, tidak ada kewajiban pesan. Contoh hasil gayanya juga bisa diminta lewat WhatsApp sebelum memutuskan. <b>Catatan jujur soal kuota:</b> kalau kamu memakai file skill sendiri di Gemini/Flow untuk membuat versi AI yang lebih halus, itu memakai kuota akunmu sendiri. Kalau kami yang renderkan, kuota video tidak terpakai sama sekali.</p>
+      <p class="pack-note"><b>Harga langganan tetap Rp49.000 per bulan</b> untuk 2 video per hari kualitas penuh yang dirender GE Creator. Harga paket lain menyesuaikan gaya, durasi, dan jumlah video — tanya dulu via WhatsApp, tidak ada kewajiban pesan. Contoh hasil gayanya juga bisa diminta lewat WhatsApp sebelum memutuskan. <b>Catatan jujur soal kuota:</b> kalau kamu memakai file skill sendiri di Gemini/Flow untuk membuat versi AI yang lebih halus, itu memakai kuota akunmu sendiri. Kalau kami yang renderkan, kuota video tidak terpakai sama sekali.</p>
     </div>
   </section>
 
